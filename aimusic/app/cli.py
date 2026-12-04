@@ -25,7 +25,13 @@ from aimusic.core.vocab import DEFAULT_GROOVE_FAMILIES, DEFAULT_METER_SIGNATURES
 from aimusic.decode import decode_path_to_score
 from aimusic.planning.plans import MethodARunConfig, PlanningSection, run_method_a
 from aimusic.render import TrackInstrumentConfig, render_midi
-from aimusic.scoring.priors import NullPrior, Prior
+from aimusic.scoring.priors import NullPrior, Prior, NeuralPrior
+
+from aimusic.ml.neural_artifacts import (
+    MODEL_FAMILY,
+    PriorArtifactError,
+    read_json,
+)
 from aimusic.render.package import write_render_package
 from aimusic.scoring.tension import (
     compare_tension_curves,
@@ -162,22 +168,149 @@ def handle_generate(args: argparse.Namespace) -> None:
         ),
         edo=args.edo,
     )
-    prior: Prior | None = (
-        NullPrior() if getattr(args, "null_prior", False) else None
-    )
+
+    prior: Prior = NullPrior()
+    generation_vocabularies = None
+
     prior_bundle = getattr(args, "prior_bundle", None)
+
+    prior_diagnostics = {
+        "requested_mode": "neutral",
+        "effective_mode": "neutral",
+        "fallback_count": 0,
+    }
+
     if prior_bundle:
-        try:
-            from aimusic.ml.inference import load_trained_neural_prior
-        except ImportError:
-            print(
-                "Error: --prior-bundle requires optional ML dependencies.\n"
-                "Install with: pip install -e '.[ml]'",
-                file=sys.stderr,
+
+        prior_diagnostics["requested_mode"] = "artifact"
+
+        bundle_path = Path(prior_bundle)
+
+        allow_fallback = getattr(
+            args, "allow_prior_fallback", False
+        )
+
+        if not bundle_path.exists():
+
+            if not allow_fallback:
+                raise PriorArtifactError(
+                    f"Prior bundle not found: {bundle_path}. "
+                    "Provide an existing bundle or explicitly "
+                    "enable --allow-prior-fallback."
+                )
+
+            prior_diagnostics.update({
+                "effective_mode": "fallback_unavailable",
+                "fallback_prior": "NullPrior",
+                "fallback_reason": "Bundle directory unavailable",
+                "fallback_count": 1,
+            })
+
+        else:
+
+            raw_manifest = read_json(
+                bundle_path / "manifest.json"
             )
-            sys.exit(1)
-        prior = load_trained_neural_prior(prior_bundle)
-    plan_result, next_key = run_method_a(run_config, key=RNGKey(seed=args.seed), prior=prior)
+
+            family = raw_manifest.get("model_family")
+
+            try:
+                from aimusic.ml.inference import (
+                    load_trained_neural_prior,
+                )
+            except ImportError as exc:
+                raise PriorArtifactError(
+                    "Prior bundle requires optional ML dependencies. "
+                    "Install with: pip install -e '.[ml]'"
+                ) from exc
+
+            if family == MODEL_FAMILY:
+
+                from aimusic.ml.neural_adapter import (
+                    PriorRuntimeConfig,
+                )
+
+                runtime = PriorRuntimeConfig(
+                    device=getattr(
+                        args, "prior_device", "cpu"
+                    ),
+                    dtype=getattr(
+                        args, "prior_dtype", "float32"
+                    ),
+                    batch_size=getattr(
+                        args, "prior_batch_size", 128
+                    ),
+                    cache_size=getattr(
+                        args, "prior_cache_size", 4096
+                    ),
+                )
+
+                prior = load_trained_neural_prior(
+                    prior_bundle,
+                    runtime=runtime,
+                    expected_edo=args.edo,
+                    memory_order=1,
+                )
+
+                artifact_style = prior.model.artifact_style
+
+                if args.meter not in artifact_style.allowed_meters:
+                    raise PriorArtifactError(
+                        f"Meter {args.meter!r} is not supported "
+                        "by the trained vocabulary."
+                    )
+
+                if (
+                    args.groove_family
+                    not in artifact_style.groove_families
+                ):
+                    raise PriorArtifactError(
+                        f"Groove family {args.groove_family!r} "
+                        "is not supported by the trained vocabulary."
+                    )
+
+                generation_vocabularies = (
+                    prior.model.artifact_vocabularies
+                )
+
+                prior_diagnostics = (
+                    prior.model.diagnostics()
+                )
+
+            else:
+
+                # Preserve existing statistical bundle support.
+                prior = load_trained_neural_prior(
+                    prior_bundle
+                )
+
+                prior_diagnostics.update({
+                    "requested_mode": "statistical",
+                    "effective_mode": "statistical",
+                    "model_family": prior.manifest.model_family,
+                    "model_version": prior.manifest.model_version,
+                })
+
+    if isinstance(prior, NeuralPrior):
+        run_config = dataclasses.replace(
+            run_config,
+            neural_prior_config=prior.config,
+        )
+
+    plan_result, next_key = run_method_a(
+        run_config,
+        key=RNGKey(seed=args.seed),
+        prior=prior,
+        vocabularies=generation_vocabularies,
+    )
+
+    if (
+        isinstance(prior, NeuralPrior)
+        and prior.model is not None
+        and hasattr(prior.model, "diagnostics")
+    ):
+        prior_diagnostics = prior.model.diagnostics()
+
     score, _ = decode_path_to_score(
         plan_result.path,
         decode_config=decode_config,
@@ -202,7 +335,8 @@ def handle_generate(args: argparse.Namespace) -> None:
                 "tempo_bpm": args.tempo_bpm,
                 "output_dir": args.out,
                 "track_instruments": _build_track_instruments(args),
-                "prior_type": "null" if isinstance(prior, NullPrior) else "configured",
+                "prior_type": prior_diagnostics["effective_mode"],
+                "prior": prior_diagnostics,
             }
         ),
         structural_stats=structural_stats,
@@ -467,19 +601,71 @@ def main() -> None:
         help="Treat the named symbolic track as percussion; repeatable.",
     )
     gen_parser.add_argument("--out", type=str, default="./outputs")
-    gen_parser.add_argument(
+    prior_group = gen_parser.add_mutually_exclusive_group()
+    prior_group.add_argument(
+        "--null-prior",
+        action="store_true",
+        help="Explicitly select the default neutral NullPrior.",
+    )
+    prior_group.add_argument(
         "--prior-bundle",
         type=str,
         default=None,
         help="Path to a trained prior artifact bundle (requires optional [ml] extra).",
     )
+
+    gen_parser.add_argument(
+        "--prior-device",
+        choices=("cpu", "gpu"),
+        default="cpu",
+    )
+
+    gen_parser.add_argument(
+        "--prior-dtype",
+        choices=("float32",),
+        default="float32",
+    )
+
+    gen_parser.add_argument(
+        "--prior-batch-size",
+        type=int,
+        default=128,
+    )
+
+    gen_parser.add_argument(
+        "--prior-cache-size",
+        type=int,
+        default=4096,
+    )
+
+    gen_parser.add_argument(
+        "--allow-prior-fallback",
+        action="store_true",
+        help=(
+            "Use NullPrior if the requested bundle "
+            "directory is unavailable."
+        ),
+    )
+
+    gen_parser.add_argument(
+        "--lambda-data",
+        type=float,
+        default=1.0,
+    )
+
+    gen_parser.add_argument(
+        "--lambda-gttm",
+        type=float,
+        default=PriorWeights().lambda_gttm,
+    )
+
     gen_parser.set_defaults(func=handle_generate)
 
     ins_parser = subparsers.add_parser("inspect", help="Inspect diagnostics")
     ins_parser.add_argument("file", type=str)
     ins_parser.set_defaults(func=handle_inspect)
 
-    
+
     exp_parser = subparsers.add_parser("export", help="Export a generated score to MIDI")
     exp_parser.add_argument("file", type=str, help="Path to the score data")
     exp_parser.add_argument("--out", type=str, default=None, help="Output MIDI path")
