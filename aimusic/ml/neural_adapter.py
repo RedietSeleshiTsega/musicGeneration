@@ -1,4 +1,3 @@
-
 from __future__ import annotations
 
 from collections import OrderedDict
@@ -227,256 +226,145 @@ def validate_neural_artifact(
     return manifest, config, artifact_style, artifact_vocab
 
 
+def inference_bucket_size(count: int, maximum: int) -> int:
+    """Round up to a power of two, bounded by the configured batch size."""
+    if not 1 <= count <= maximum:
+        raise ValueError("Invalid inference batch size.")
+    return min(maximum, 1 << (count - 1).bit_length())
+
+
 class TrainedNeuralModel:
     """Production adapter for the trained factorized MLP."""
 
     required_history_order = 1
 
-    def __init__(
-        self,
-        model,
-        params,
-        vocab_sizes,
-        runtime,
-        device,
-        provenance,
-    ):
-
+    def __init__(self, model, params, vocab_sizes, runtime, device, provenance):
         self.model = model
         self.params = params
         self.vocab_sizes = vocab_sizes
         self.runtime = runtime
         self.device = device
         self.provenance = provenance
-
         self._cache = OrderedDict()
-
+        self._fields = tuple(STREAM_FIELD_MAP[s][0] for s in STRUCTURAL_STREAM_NAMES)
+        self._sizes = tuple(vocab_sizes[s] for s in STRUCTURAL_STREAM_NAMES)
+        self._offsets = np.cumsum((0,) + self._sizes[:-1], dtype=np.intp)
         self.cache_hits = 0
         self.cache_misses = 0
         self.forward_calls = 0
+        self.forward_rows = 0
+        self.padded_rows = 0
+        self.batch_shape_histogram = {}
         self.fallback_count = 0
+        self._predict = jax.jit(self._predict_log_probabilities)
 
-        self._predict = jax.jit(
-            self._predict_log_probabilities
-        )
-
-    def _predict_log_probabilities(self, params, batch):
-
-        logits = self.model.apply(
-            {"params": params},
-            batch,
-        )
-
-        return {
-            stream: jax.nn.log_softmax(
-                logits[stream],
-                axis=-1,
-            )
-            for stream in STRUCTURAL_STREAM_NAMES
+    def _predict_log_probabilities(self, params, source_matrix):
+        batch = {
+            f"prev_{stream}": source_matrix[:, index]
+            for index, stream in enumerate(STRUCTURAL_STREAM_NAMES)
         }
+        logits = self.model.apply({"params": params}, batch)
+        return jax.numpy.concatenate(tuple(
+            jax.nn.log_softmax(logits[stream], axis=-1)
+            for stream in STRUCTURAL_STREAM_NAMES
+        ), axis=-1)
 
     def _event_key(self, event):
-
-        values = []
-
-        for stream in STRUCTURAL_STREAM_NAMES:
-
-            field = STREAM_FIELD_MAP[stream][0]
-
-            token = getattr(event, field)
-
-            if not 0 <= token < self.vocab_sizes[stream]:
+        values = tuple(getattr(event, field) for field in self._fields)
+        for stream, token, size in zip(STRUCTURAL_STREAM_NAMES, values, self._sizes):
+            if not 0 <= token < size:
                 raise PriorInferenceError(
-                    f"Invalid token {token} for {stream}. "
-                    f"Vocabulary size is "
-                    f"{self.vocab_sizes[stream]}."
+                    f"Invalid token {token} for {stream}. Vocabulary size is {size}."
                 )
-
-            values.append(token)
-
-        return tuple(values)
+        return values
 
     def _remember(self, key, distributions):
-
         if self.runtime.cache_size == 0:
             return
-
         self._cache[key] = distributions
-
         self._cache.move_to_end(key)
-
         while len(self._cache) > self.runtime.cache_size:
             self._cache.popitem(last=False)
 
     def _predict_sources(self, source_keys):
-
         result = {}
         missing = []
-
         for key in dict.fromkeys(source_keys):
-
             if key in self._cache:
-
                 self.cache_hits += 1
-
                 self._cache.move_to_end(key)
-
                 result[key] = self._cache[key]
-
             else:
-
                 self.cache_misses += 1
                 missing.append(key)
 
-        for start in range(
-            0, len(missing), self.runtime.batch_size
-        ):
-
-            chunk = missing[
-                start:start + self.runtime.batch_size
-            ]
-
-            batch = {
-                f"prev_{stream}": jax.device_put(
-                    np.asarray(
-                        [key[index] for key in chunk],
-                        dtype=np.int32,
-                    ),
-                    self.device,
-                )
-                for index, stream in enumerate(
-                    STRUCTURAL_STREAM_NAMES
-                )
-            }
-
+        for start in range(0, len(missing), self.runtime.batch_size):
+            chunk = missing[start:start + self.runtime.batch_size]
+            count = len(chunk)
+            bucket = inference_bucket_size(count, self.runtime.batch_size)
+            matrix = np.zeros((bucket, len(self._fields)), dtype=np.int32)
+            matrix[:count] = chunk
             try:
-
-                outputs = self._predict(
-                    self.params,
-                    batch,
-                )
-
-                outputs = {
-                    stream: np.asarray(values)
-                    for stream, values in outputs.items()
-                }
-
+                packed = jax.device_put(matrix, self.device)
+                outputs = np.asarray(self._predict(self.params, packed))
             except Exception as exc:
-                raise PriorInferenceError(
-                    f"Neural forward pass failed: {exc}"
-                ) from exc
-
+                raise PriorInferenceError(f"Neural forward pass failed: {exc}") from exc
+            if outputs.shape != (bucket, sum(self._sizes)):
+                raise PriorInferenceError("Unexpected neural output shape.")
+            if not np.all(np.isfinite(outputs[:count])):
+                raise PriorInferenceError("Non-finite predictions.")
             self.forward_calls += 1
-
-            for stream, values in outputs.items():
-
-                if not np.all(np.isfinite(values)):
-                    raise PriorInferenceError(
-                        f"Non-finite predictions in {stream}."
-                    )
-
+            self.forward_rows += count
+            self.padded_rows += bucket - count
+            self.batch_shape_histogram[bucket] = self.batch_shape_histogram.get(bucket, 0) + 1
+            # Padded rows never enter the cache or affect transition scores.
             for index, key in enumerate(chunk):
-
-                distributions = tuple(
-                    outputs[stream][index].copy()
-                    for stream in STRUCTURAL_STREAM_NAMES
-                )
-
+                distributions = outputs[index].copy()
                 result[key] = distributions
-
                 self._remember(key, distributions)
-
         return result
 
-    def score_transition(
-        self,
-        query: TokenizedPriorQuery,
-    ) -> float:
+    def score_transition(self, query: TokenizedPriorQuery) -> float:
+        return self.score_transition_batch((query,))[0]
 
-        return self.score_transition_batch(
-            (query,)
-        )[0]
-
-    def score_transition_batch(
-        self,
-        queries: Sequence[TokenizedPriorQuery],
-    ) -> tuple[float, ...]:
-
+    def score_transition_batch(self, queries: Sequence[TokenizedPriorQuery]) -> tuple[float, ...]:
         queries = tuple(queries)
-
         if not queries:
             return ()
-
         scores = []
-
-        for start in range(
-            0, len(queries), self.runtime.batch_size
-        ):
-
-            chunk = queries[
-                start:start + self.runtime.batch_size
-            ]
-
+        for start in range(0, len(queries), self.runtime.batch_size):
+            chunk = queries[start:start + self.runtime.batch_size]
             source_keys = []
             target_keys = []
-
             for query in chunk:
-
-                if (
-                    query.factorization_mode
-                    is not PriorFactorization.FACTORIZED
-                ):
-                    raise PriorInferenceError(
-                        "Only factorized scoring is supported."
-                    )
-
-                source_keys.append(
-                    self._event_key(query.prev_event)
-                )
-
-                target_keys.append(
-                    self._event_key(query.next_event)
-                )
-
-            distributions = self._predict_sources(
-                source_keys
-            )
-
-            for source, target in zip(
-                source_keys, target_keys
-            ):
-
-                logp = sum(
-                    float(distribution[token])
-                    for distribution, token in zip(
-                        distributions[source],
-                        target,
-                    )
-                )
-
-                if not np.isfinite(logp):
-                    raise PriorInferenceError(
-                        "Non-finite transition score."
-                    )
-
-                scores.append(logp)
-
+                if query.factorization_mode is not PriorFactorization.FACTORIZED:
+                    raise PriorInferenceError("Only factorized scoring is supported.")
+                source_keys.append(self._event_key(query.prev_event))
+                target_keys.append(self._event_key(query.next_event))
+            distributions = self._predict_sources(source_keys)
+            target_indices = np.asarray(target_keys, dtype=np.intp) + self._offsets
+            rows = np.stack([distributions[source] for source in source_keys])
+            selected = np.take_along_axis(rows, target_indices, axis=1)
+            logp = selected.sum(axis=1, dtype=np.float64)
+            if not np.all(np.isfinite(logp)):
+                raise PriorInferenceError("Non-finite transition score.")
+            scores.extend(logp.tolist())
         return tuple(scores)
 
     def diagnostics(self):
-
         total = self.cache_hits + self.cache_misses
-
         return {
             **self.provenance,
             "effective_mode": "trained_neural",
             "forward_calls": self.forward_calls,
+            "forward_rows": self.forward_rows,
+            "padded_rows": self.padded_rows,
+            "batch_shape_policy": "power_of_two_capped",
+            "batch_shape_histogram": dict(self.batch_shape_histogram),
             "cache_hits": self.cache_hits,
             "cache_misses": self.cache_misses,
             "cache_entries": len(self._cache),
-            "cache_hit_rate": (
-                self.cache_hits / total if total else 0.0
-            ),
+            "cache_hit_rate": self.cache_hits / total if total else 0.0,
             "fallback_count": self.fallback_count,
         }
 
@@ -612,6 +500,7 @@ def load_neural_model(
             "cache_size": runtime.cache_size,
             "deterministic": runtime.deterministic,
             "jax_version": jax.__version__,
+            "batch_shape_policy": "power_of_two_capped",
         },
     }
 

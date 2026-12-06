@@ -1,4 +1,3 @@
-
 from __future__ import annotations
 
 import argparse
@@ -19,7 +18,7 @@ from aimusic.ml.annotate import annotate_beat_grid
 from aimusic.ml.dataset import (
     build_transition_examples,
     examples_to_tokenized,
-    pack_tokenized_batch,
+    STREAM_FIELD_MAP,
     vocab_sizes_from_vocabularies,
 )
 
@@ -36,111 +35,119 @@ from aimusic.ml.neural_train import (
 )
 
 
-def split_midi_files(midi_dir, max_files, seed):
-    """Split compositions before extracting transitions."""
-
-    files = sorted(Path(midi_dir).glob("*.mid"))
-
-    if max_files < 10:
-        raise ValueError("Use at least 10 MIDI files.")
-
-    if len(files) < max_files:
-        raise ValueError(
-            f"Requested {max_files} files, "
-            f"but found only {len(files)}."
-        )
-
+def split_midi_files(midi_dir, max_files, seed, *, preserve_split=None):
+    """Split by song; optionally preserve every prior split assignment."""
+    root = Path(midi_dir)
+    if not root.is_dir():
+        raise ValueError(f"MIDI directory not found: {root}")
+    files = sorted(root.glob("*.mid"))
+    max_files = len(files) if max_files is None else max_files
+    if not 10 <= max_files <= len(files):
+        raise ValueError(f"Requested {max_files} files; available: {len(files)} (minimum 10).")
     rng = np.random.default_rng(seed)
+    labels = ("train", "validation", "test")
+    targets = (int(max_files * 0.8), int(max_files * 0.9) - int(max_files * 0.8),
+               max_files - int(max_files * 0.9))
+    if preserve_split is None:
+        shuffled = [files[i] for i in rng.permutation(len(files))[:max_files]]
+        a, b, _ = targets
+        return dict(zip(labels, (shuffled[:a], shuffled[a:a+b], shuffled[a+b:])))
+    old = json.loads(Path(preserve_split).read_text(encoding="utf-8"))
+    by_name = {p.name: p for p in files}
+    if not isinstance(old, dict) or any(not isinstance(old.get(k), list) for k in labels):
+        raise ValueError("Preserved split must contain train, validation and test lists.")
+    names = [name for k in labels for name in old[k]]
+    if any(not isinstance(n, str) or n not in by_name for n in names):
+        raise ValueError("Preserved split contains missing or invalid song names.")
+    if len(names) != len(set(names)):
+        raise ValueError("Preserved split contains duplicate songs.")
+    if any(len(old[k]) > n for k, n in zip(labels, targets)):
+        raise ValueError("Requested size cannot preserve old assignments at the 80/10/10 ratio.")
+    used = set(names)
+    remaining = [p for p in files if p.name not in used]
+    remaining = [remaining[i] for i in rng.permutation(len(remaining))]
+    splits = {}
+    cursor = 0
+    for k, target in zip(labels, targets):
+        needed = target - len(old[k])
+        splits[k] = [by_name[n] for n in old[k]] + remaining[cursor:cursor + needed]
+        cursor += needed
+    return splits
 
-    indices = rng.permutation(len(files))[:max_files]
 
-    files = [files[i] for i in indices]
+def _song_queries(path, vocabularies):
+    states = annotate_beat_grid(parse_midi_beats(path), vocabularies, edo=12)
+    transitions = build_transition_examples(states, history_len=1, future_hint_len=0)
+    if not transitions:
+        raise ValueError("No usable transitions.")
+    return examples_to_tokenized(transitions)
 
-    train_end = int(len(files) * 0.8)
-    val_end = int(len(files) * 0.9)
 
-    return {
-        "train": files[:train_end],
-        "validation": files[train_end:val_end],
-        "test": files[val_end:],
-    }
+def _collect_split(files, vocabularies, consume):
+    failures = []
+    for index, path in enumerate(files):
+        try:
+            queries = _song_queries(path, vocabularies)
+        except Exception as exc:
+            failures.append({"file": path.name, "error": str(exc)})
+            print(f"Failed: {path.name}: {exc}", flush=True)
+        else:
+            # Do not silently skip invalid token arrays or programming errors here.
+            consume(path, queries)
+        if (index + 1) % 10 == 0 or index + 1 == len(files):
+            print(f"Processed {index + 1}/{len(files)} files", flush=True)
+    return failures
 
 
 def load_split(files, vocabularies):
-    """Convert MIDI compositions into tokenized transitions."""
-
+    """Retain the existing tokenized-query API for comparison tools."""
     queries = []
-    failures = []
-
-    for index, path in enumerate(files):
-
-        try:
-            grid = parse_midi_beats(path)
-
-            states = annotate_beat_grid(
-                grid,
-                vocabularies,
-                edo=12,
-            )
-
-            transitions = build_transition_examples(
-                states,
-                history_len=1,
-                future_hint_len=0,
-            )
-
-            if not transitions:
-                raise ValueError("No usable transitions.")
-
-            queries.extend(
-                examples_to_tokenized(transitions)
-            )
-
-        except Exception as exc:
-            failures.append({
-                "file": path.name,
-                "error": str(exc),
-            })
-
-            print(f"Failed: {path.name}: {exc}")
-
-        if (index + 1) % 10 == 0:
-            print(
-                f"Processed {index + 1}/{len(files)} files"
-            )
-
+    failures = _collect_split(files, vocabularies, lambda path, q: queries.extend(q))
     if not queries:
         raise ValueError("No usable training examples.")
-
     return queries, failures
 
 
 def prepare_arrays(queries, vocab_sizes):
-    """Prepare only the arrays consumed by the neural model."""
-
-    packed = pack_tokenized_batch(
-        queries,
-        vocab_sizes,
-    )
-
+    """Prepare only the model inputs and targets, directly on the host."""
+    queries = tuple(queries)
+    if not queries:
+        raise ValueError("No usable training examples.")
     arrays = {}
-
     for stream, size in vocab_sizes.items():
-
-        for prefix in ("prev", "next"):
-
+        for prefix, event, field in zip(("prev", "next"), ("prev_event", "next_event"),
+                                        STREAM_FIELD_MAP[stream]):
             name = f"{prefix}_{stream}"
-
-            values = np.asarray(packed[name])
-
+            values = np.fromiter((getattr(getattr(q, event), field) for q in queries),
+                                 dtype=np.int32, count=len(queries))
             if np.any(values < 0) or np.any(values >= size):
-                raise ValueError(
-                    f"Invalid token ID in {name}"
-                )
-
+                raise ValueError(f"Invalid token ID in {name}")
             arrays[name] = values
-
     return arrays
+
+
+def load_split_arrays(files, vocabularies, vocab_sizes, *, reference_names=()):
+    """Keep compact arrays rather than tokenized objects for the full corpus."""
+    chunks = []
+    reference_chunks = []
+    reference_names = set(reference_names)
+
+    def consume(path, queries):
+        arrays = prepare_arrays(queries, vocab_sizes)
+        chunks.append(arrays)
+        if path.name in reference_names:
+            reference_chunks.append(arrays)
+
+    failures = _collect_split(files, vocabularies, consume)
+    if not chunks:
+        raise ValueError("No usable training examples.")
+
+    def combine(parts):
+        return {name: np.concatenate([p[name] for p in parts]) for name in parts[0]}
+
+    if reference_names and not reference_chunks:
+        raise ValueError("No usable original held-out songs.")
+    return combine(chunks), failures, combine(reference_chunks) if reference_chunks else None
 
 
 def make_batches(arrays, batch_size, indices=None):
@@ -218,17 +225,26 @@ def main():
         "--batch-size", type=int, default=128
     )
 
-    parser.add_argument(
-        "--seed", type=int, default=42
-    )
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--all-files", action="store_true",
+                        help="Use all .mid files in the specified directory.")
+    parser.add_argument("--preserve-split", default=None,
+                        help="Previous dataset_split.json; preserve all assignments.")
+    parser.add_argument("--patience", type=int, default=0,
+                        help="Stop after this many epochs without significant improvement; 0 disables.")
+    parser.add_argument("--min-delta", type=float, default=0.001)
+    parser.add_argument("--learning-rate", type=float, default=0.001)
 
     args = parser.parse_args()
 
     if args.epochs <= 0 or args.batch_size <= 0:
         parser.error("Epochs and batch size must be positive.")
 
+    if args.patience < 0 or not np.isfinite(args.min_delta) or args.min_delta < 0:
+        parser.error("Patience and min-delta must be nonnegative and finite.")
+    if not np.isfinite(args.learning_rate) or args.learning_rate <= 0:
+        parser.error("Learning rate must be positive and finite.")
     output = Path(args.output)
-    output.mkdir(parents=True, exist_ok=False)
 
     style = StyleConfig()
 
@@ -240,30 +256,29 @@ def main():
 
     splits = split_midi_files(
         args.midi_dir,
-        args.max_files,
+        None if args.all_files else args.max_files,
         args.seed,
+        preserve_split=args.preserve_split,
     )
+    reference_names = []
+    if args.preserve_split:
+        reference_names = json.loads(Path(args.preserve_split).read_text(encoding="utf-8"))["test"]
+    output.mkdir(parents=True, exist_ok=False)
 
     datasets = {}
     failures = {}
-
+    reference_test = None
     for name, files in splits.items():
-
-        print(f"\nLoading {name}: {len(files)} songs")
-
-        queries, failed = load_split(
-            files,
-            vocabularies,
+        print(f"\nLoading {name}: {len(files)} songs", flush=True)
+        arrays, failed, reference = load_split_arrays(
+            files, vocabularies, vocab_sizes,
+            reference_names=reference_names if name == "test" else (),
         )
-
-        datasets[name] = prepare_arrays(
-            queries,
-            vocab_sizes,
-        )
-
+        datasets[name] = arrays
         failures[name] = failed
-
-        print(f"{name}: {len(queries)} transitions")
+        if name == "test":
+            reference_test = reference
+        print(f"{name}: {len(arrays['prev_chord'])} transitions", flush=True)
 
     model = create_model(vocab_sizes)
 
@@ -278,6 +293,7 @@ def main():
         model,
         first_batch,
         seed=args.seed,
+        learning_rate=args.learning_rate,
     )
 
     rng = np.random.default_rng(args.seed)
@@ -285,6 +301,9 @@ def main():
     best_val_loss = float("inf")
     best_epoch = None
     history = []
+    patience_reference = float("inf")
+    stale_epochs = 0
+    stopped_early = False
 
     weights_path = output / "weights.msgpack"
 
@@ -353,6 +372,17 @@ def main():
                 serialization.to_bytes(state.params)
             )
 
+        # Keep the exact best checkpoint even for improvements smaller than min_delta.
+        if val_loss < patience_reference - args.min_delta:
+            patience_reference = val_loss
+            stale_epochs = 0
+        else:
+            stale_epochs += 1
+        if args.patience and stale_epochs >= args.patience:
+            stopped_early = True
+            print(f"Early stopping at epoch {epoch}; best epoch {best_epoch}.", flush=True)
+            break
+
     # Restore the best validation checkpoint.
     best_params = serialization.from_bytes(
         state.params,
@@ -382,15 +412,27 @@ def main():
 
     metrics = {
         "seed": args.seed,
-        "epochs": args.epochs,
+        "epochs": len(history),
+        "max_epochs": args.epochs,
+        "patience": args.patience,
+        "min_delta": args.min_delta,
+        "stopped_early": stopped_early,
+        "training_transitions": len(datasets["train"]["prev_chord"]),
+        "validation_transitions": len(datasets["validation"]["prev_chord"]),
         "batch_size": args.batch_size,
-        "learning_rate": 0.001,
+        "learning_rate": args.learning_rate,
         "best_epoch": best_epoch,
         "best_validation_nll": best_val_loss,
         "history": history,
         "test": test_metrics,
         "failed_files": failures,
     }
+
+    if reference_test is not None:
+        metrics["original_test"] = evaluate_dataset(state, reference_test, args.batch_size)
+        metrics["original_test_piece_ids"] = reference_names
+        print("Original held-out NLL:", metrics["original_test"]["nll"])
+        print("Original held-out perplexity:", metrics["original_test"]["perplexity"])
 
     documents = {
         "model_config.json": model_config,
