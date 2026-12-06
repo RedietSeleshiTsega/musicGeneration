@@ -1,2 +1,2 @@
 # REQ-07: preserve exact bytes of hashed model artifacts.
-artifacts/** -text
+artifacts/** -text whitespace=cr-at-eol
