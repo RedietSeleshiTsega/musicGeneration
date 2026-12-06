@@ -1,0 +1,2786 @@
+{
+  "dataset_split": {
+    "train": [
+      "658.mid",
+      "181.mid",
+      "435.mid",
+      "497.mid",
+      "715.mid",
+      "900.mid",
+      "815.mid",
+      "580.mid",
+      "418.mid",
+      "426.mid",
+      "056.mid",
+      "084.mid",
+      "136.mid",
+      "625.mid",
+      "589.mid",
+      "026.mid",
+      "099.mid",
+      "512.mid",
+      "861.mid",
+      "758.mid",
+      "172.mid",
+      "308.mid",
+      "200.mid",
+      "037.mid",
+      "854.mid",
+      "062.mid",
+      "469.mid",
+      "410.mid",
+      "786.mid",
+      "675.mid",
+      "298.mid",
+      "827.mid",
+      "151.mid",
+      "640.mid",
+      "416.mid",
+      "735.mid",
+      "687.mid",
+      "677.mid",
+      "798.mid",
+      "039.mid",
+      "153.mid",
+      "905.mid",
+      "518.mid",
+      "008.mid",
+      "225.mid",
+      "875.mid",
+      "368.mid",
+      "316.mid",
+      "351.mid",
+      "754.mid",
+      "143.mid",
+      "560.mid",
+      "740.mid",
+      "052.mid",
+      "573.mid",
+      "604.mid",
+      "244.mid",
+      "840.mid",
+      "802.mid",
+      "391.mid",
+      "685.mid",
+      "231.mid",
+      "083.mid",
+      "194.mid",
+      "303.mid",
+      "857.mid",
+      "117.mid",
+      "097.mid",
+      "824.mid",
+      "364.mid",
+      "729.mid",
+      "726.mid",
+      "249.mid",
+      "720.mid",
+      "269.mid",
+      "132.mid",
+      "332.mid",
+      "381.mid",
+      "836.mid",
+      "647.mid",
+      "109.mid",
+      "232.mid",
+      "812.mid",
+      "510.mid",
+      "525.mid",
+      "643.mid",
+      "174.mid",
+      "094.mid",
+      "478.mid",
+      "441.mid",
+      "341.mid",
+      "741.mid",
+      "267.mid",
+      "376.mid",
+      "146.mid",
+      "206.mid",
+      "501.mid",
+      "847.mid",
+      "711.mid",
+      "859.mid",
+      "578.mid",
+      "698.mid",
+      "075.mid",
+      "541.mid",
+      "043.mid",
+      "211.mid",
+      "830.mid",
+      "263.mid",
+      "028.mid",
+      "839.mid",
+      "262.mid",
+      "858.mid",
+      "312.mid",
+      "555.mid",
+      "631.mid",
+      "561.mid",
+      "411.mid",
+      "405.mid",
+      "775.mid",
+      "694.mid",
+      "714.mid",
+      "349.mid",
+      "009.mid",
+      "898.mid",
+      "348.mid",
+      "058.mid",
+      "275.mid",
+      "270.mid",
+      "630.mid",
+      "743.mid",
+      "654.mid",
+      "621.mid",
+      "011.mid",
+      "805.mid",
+      "409.mid",
+      "701.mid",
+      "745.mid",
+      "545.mid",
+      "736.mid",
+      "516.mid",
+      "705.mid",
+      "063.mid",
+      "032.mid",
+      "462.mid",
+      "881.mid",
+      "033.mid",
+      "205.mid",
+      "885.mid",
+      "104.mid",
+      "111.mid",
+      "040.mid",
+      "680.mid",
+      "285.mid",
+      "050.mid",
+      "157.mid",
+      "768.mid",
+      "636.mid",
+      "693.mid",
+      "907.mid",
+      "250.mid",
+      "130.mid",
+      "150.mid",
+      "706.mid",
+      "494.mid",
+      "273.mid",
+      "707.mid",
+      "794.mid",
+      "101.mid",
+      "031.mid",
+      "624.mid",
+      "818.mid",
+      "173.mid",
+      "454.mid",
+      "576.mid",
+      "121.mid",
+      "651.mid",
+      "003.mid",
+      "472.mid",
+      "413.mid",
+      "338.mid",
+      "248.mid",
+      "114.mid",
+      "851.mid",
+      "080.mid",
+      "088.mid",
+      "202.mid",
+      "756.mid",
+      "856.mid",
+      "674.mid",
+      "820.mid",
+      "164.mid",
+      "502.mid",
+      "001.mid",
+      "530.mid",
+      "883.mid",
+      "196.mid",
+      "105.mid",
+      "282.mid",
+      "843.mid",
+      "343.mid",
+      "719.mid",
+      "489.mid",
+      "041.mid",
+      "070.mid",
+      "131.mid",
+      "113.mid",
+      "493.mid",
+      "608.mid",
+      "261.mid",
+      "292.mid",
+      "637.mid",
+      "666.mid",
+      "652.mid",
+      "793.mid",
+      "642.mid",
+      "804.mid",
+      "276.mid",
+      "442.mid",
+      "014.mid",
+      "188.mid",
+      "583.mid",
+      "226.mid",
+      "423.mid",
+      "256.mid",
+      "319.mid",
+      "167.mid",
+      "361.mid",
+      "850.mid",
+      "346.mid",
+      "168.mid",
+      "365.mid",
+      "869.mid",
+      "782.mid",
+      "475.mid",
+      "831.mid",
+      "401.mid",
+      "532.mid",
+      "528.mid",
+      "791.mid",
+      "704.mid",
+      "547.mid",
+      "665.mid",
+      "171.mid",
+      "678.mid",
+      "676.mid",
+      "054.mid",
+      "306.mid",
+      "886.mid",
+      "904.mid",
+      "016.mid",
+      "098.mid",
+      "007.mid",
+      "835.mid",
+      "784.mid",
+      "247.mid",
+      "198.mid",
+      "392.mid",
+      "691.mid",
+      "901.mid",
+      "838.mid",
+      "268.mid",
+      "606.mid",
+      "183.mid",
+      "137.mid",
+      "760.mid",
+      "803.mid",
+      "163.mid",
+      "833.mid",
+      "337.mid",
+      "511.mid",
+      "557.mid",
+      "147.mid",
+      "176.mid",
+      "863.mid",
+      "908.mid",
+      "069.mid",
+      "503.mid",
+      "500.mid",
+      "383.mid",
+      "821.mid",
+      "344.mid",
+      "277.mid",
+      "448.mid",
+      "897.mid",
+      "767.mid",
+      "664.mid",
+      "178.mid",
+      "293.mid",
+      "801.mid",
+      "022.mid",
+      "523.mid",
+      "219.mid",
+      "727.mid",
+      "356.mid",
+      "403.mid",
+      "723.mid",
+      "876.mid",
+      "336.mid",
+      "699.mid",
+      "749.mid",
+      "161.mid",
+      "352.mid",
+      "253.mid",
+      "787.mid",
+      "315.mid",
+      "280.mid",
+      "575.mid",
+      "433.mid",
+      "141.mid",
+      "724.mid",
+      "068.mid",
+      "849.mid",
+      "135.mid",
+      "477.mid",
+      "255.mid",
+      "419.mid",
+      "323.mid",
+      "611.mid",
+      "436.mid",
+      "514.mid",
+      "595.mid",
+      "779.mid",
+      "049.mid",
+      "156.mid",
+      "474.mid",
+      "602.mid",
+      "326.mid",
+      "045.mid",
+      "229.mid",
+      "073.mid",
+      "496.mid",
+      "597.mid",
+      "479.mid",
+      "371.mid",
+      "536.mid",
+      "152.mid",
+      "866.mid",
+      "159.mid",
+      "138.mid",
+      "051.mid",
+      "626.mid",
+      "210.mid",
+      "060.mid",
+      "633.mid",
+      "387.mid",
+      "846.mid",
+      "585.mid",
+      "748.mid",
+      "795.mid",
+      "657.mid",
+      "192.mid",
+      "663.mid",
+      "327.mid",
+      "197.mid",
+      "486.mid",
+      "452.mid",
+      "649.mid",
+      "165.mid",
+      "896.mid",
+      "385.mid",
+      "522.mid",
+      "882.mid",
+      "655.mid",
+      "449.mid",
+      "393.mid",
+      "257.mid",
+      "124.mid",
+      "375.mid",
+      "761.mid",
+      "537.mid",
+      "646.mid",
+      "864.mid",
+      "199.mid",
+      "700.mid",
+      "379.mid",
+      "722.mid",
+      "470.mid",
+      "444.mid",
+      "888.mid",
+      "110.mid",
+      "373.mid",
+      "695.mid",
+      "239.mid",
+      "399.mid",
+      "526.mid",
+      "732.mid",
+      "521.mid",
+      "218.mid",
+      "091.mid",
+      "659.mid",
+      "627.mid",
+      "776.mid",
+      "236.mid",
+      "288.mid",
+      "799.mid",
+      "895.mid",
+      "166.mid",
+      "534.mid",
+      "071.mid",
+      "482.mid",
+      "057.mid",
+      "103.mid",
+      "783.mid",
+      "460.mid",
+      "081.mid",
+      "122.mid",
+      "077.mid",
+      "458.mid",
+      "660.mid",
+      "892.mid",
+      "400.mid",
+      "689.mid",
+      "569.mid",
+      "887.mid",
+      "177.mid",
+      "447.mid",
+      "645.mid",
+      "149.mid",
+      "251.mid",
+      "662.mid",
+      "036.mid",
+      "220.mid",
+      "841.mid",
+      "453.mid",
+      "420.mid",
+      "641.mid",
+      "774.mid",
+      "819.mid",
+      "066.mid",
+      "796.mid",
+      "811.mid",
+      "432.mid",
+      "048.mid",
+      "294.mid",
+      "800.mid",
+      "480.mid",
+      "284.mid",
+      "814.mid",
+      "816.mid",
+      "538.mid",
+      "571.mid",
+      "241.mid",
+      "733.mid",
+      "142.mid",
+      "266.mid",
+      "318.mid",
+      "175.mid",
+      "837.mid",
+      "490.mid",
+      "456.mid",
+      "463.mid",
+      "488.mid",
+      "029.mid",
+      "390.mid",
+      "204.mid",
+      "713.mid",
+      "309.mid",
+      "605.mid",
+      "893.mid",
+      "871.mid",
+      "260.mid",
+      "402.mid",
+      "613.mid",
+      "877.mid",
+      "789.mid",
+      "095.mid",
+      "872.mid",
+      "090.mid",
+      "425.mid",
+      "572.mid",
+      "053.mid",
+      "187.mid",
+      "484.mid",
+      "785.mid",
+      "848.mid",
+      "598.mid",
+      "320.mid",
+      "829.mid",
+      "291.mid",
+      "184.mid",
+      "085.mid",
+      "519.mid",
+      "880.mid",
+      "227.mid",
+      "672.mid",
+      "778.mid",
+      "669.mid",
+      "148.mid",
+      "891.mid",
+      "331.mid",
+      "334.mid",
+      "265.mid",
+      "230.mid",
+      "134.mid",
+      "384.mid",
+      "476.mid",
+      "345.mid",
+      "860.mid",
+      "190.mid",
+      "245.mid",
+      "434.mid",
+      "529.mid",
+      "061.mid",
+      "810.mid",
+      "817.mid",
+      "766.mid",
+      "874.mid",
+      "681.mid",
+      "415.mid",
+      "430.mid",
+      "322.mid",
+      "304.mid",
+      "527.mid",
+      "406.mid",
+      "790.mid",
+      "112.mid",
+      "160.mid",
+      "228.mid",
+      "145.mid",
+      "909.mid",
+      "363.mid",
+      "278.mid",
+      "025.mid",
+      "217.mid",
+      "297.mid",
+      "744.mid",
+      "737.mid",
+      "638.mid",
+      "520.mid",
+      "902.mid",
+      "209.mid",
+      "579.mid",
+      "635.mid",
+      "747.mid",
+      "234.mid",
+      "010.mid",
+      "491.mid",
+      "485.mid",
+      "683.mid",
+      "295.mid",
+      "504.mid",
+      "274.mid",
+      "154.mid",
+      "753.mid",
+      "096.mid",
+      "742.mid",
+      "302.mid",
+      "271.mid",
+      "004.mid",
+      "093.mid",
+      "752.mid",
+      "552.mid",
+      "612.mid",
+      "116.mid",
+      "565.mid",
+      "667.mid",
+      "372.mid",
+      "118.mid",
+      "763.mid",
+      "772.mid",
+      "806.mid",
+      "702.mid",
+      "023.mid",
+      "618.mid",
+      "591.mid",
+      "310.mid",
+      "034.mid",
+      "481.mid",
+      "193.mid",
+      "823.mid",
+      "437.mid",
+      "286.mid",
+      "427.mid",
+      "019.mid",
+      "499.mid",
+      "027.mid",
+      "467.mid",
+      "394.mid",
+      "404.mid",
+      "623.mid",
+      "431.mid",
+      "013.mid",
+      "686.mid",
+      "369.mid",
+      "224.mid",
+      "468.mid",
+      "064.mid",
+      "764.mid",
+      "517.mid",
+      "223.mid",
+      "021.mid",
+      "186.mid",
+      "018.mid",
+      "813.mid",
+      "347.mid",
+      "879.mid",
+      "554.mid",
+      "370.mid",
+      "082.mid",
+      "086.mid",
+      "577.mid",
+      "750.mid",
+      "828.mid",
+      "321.mid",
+      "513.mid",
+      "619.mid",
+      "524.mid",
+      "609.mid",
+      "644.mid",
+      "030.mid",
+      "281.mid",
+      "330.mid",
+      "535.mid",
+      "299.mid",
+      "738.mid",
+      "279.mid",
+      "650.mid",
+      "259.mid",
+      "617.mid",
+      "906.mid",
+      "333.mid",
+      "024.mid",
+      "238.mid",
+      "102.mid",
+      "169.mid",
+      "544.mid",
+      "222.mid",
+      "155.mid",
+      "587.mid",
+      "629.mid",
+      "076.mid",
+      "553.mid",
+      "556.mid",
+      "822.mid",
+      "582.mid",
+      "868.mid",
+      "603.mid",
+      "407.mid",
+      "710.mid",
+      "548.mid",
+      "264.mid",
+      "123.mid",
+      "844.mid",
+      "466.mid",
+      "329.mid",
+      "207.mid",
+      "757.mid",
+      "459.mid",
+      "445.mid",
+      "189.mid",
+      "505.mid",
+      "765.mid",
+      "237.mid",
+      "455.mid",
+      "531.mid",
+      "170.mid",
+      "870.mid",
+      "079.mid",
+      "287.mid",
+      "042.mid",
+      "483.mid",
+      "634.mid",
+      "360.mid",
+      "688.mid",
+      "366.mid",
+      "855.mid",
+      "862.mid",
+      "182.mid",
+      "108.mid",
+      "397.mid",
+      "546.mid",
+      "201.mid",
+      "388.mid",
+      "721.mid",
+      "212.mid",
+      "834.mid",
+      "296.mid",
+      "465.mid",
+      "290.mid",
+      "728.mid",
+      "358.mid",
+      "283.mid",
+      "853.mid",
+      "671.mid",
+      "566.mid",
+      "089.mid",
+      "272.mid",
+      "429.mid",
+      "243.mid",
+      "616.mid",
+      "473.mid",
+      "797.mid",
+      "305.mid",
+      "015.mid",
+      "551.mid",
+      "185.mid",
+      "446.mid",
+      "246.mid",
+      "235.mid",
+      "679.mid",
+      "126.mid",
+      "567.mid",
+      "020.mid",
+      "586.mid",
+      "179.mid",
+      "233.mid",
+      "380.mid",
+      "515.mid",
+      "254.mid",
+      "899.mid",
+      "648.mid",
+      "584.mid",
+      "412.mid",
+      "809.mid",
+      "570.mid",
+      "639.mid",
+      "461.mid",
+      "739.mid",
+      "005.mid",
+      "107.mid",
+      "628.mid",
+      "540.mid",
+      "558.mid",
+      "367.mid",
+      "106.mid",
+      "762.mid",
+      "770.mid"
+    ],
+    "validation": [
+      "242.mid",
+      "396.mid",
+      "574.mid",
+      "355.mid",
+      "180.mid",
+      "593.mid",
+      "596.mid",
+      "067.mid",
+      "890.mid",
+      "777.mid",
+      "443.mid",
+      "451.mid",
+      "632.mid",
+      "035.mid",
+      "440.mid",
+      "414.mid",
+      "509.mid",
+      "495.mid",
+      "716.mid",
+      "708.mid",
+      "258.mid",
+      "421.mid",
+      "718.mid",
+      "471.mid",
+      "508.mid",
+      "092.mid",
+      "746.mid",
+      "780.mid",
+      "422.mid",
+      "350.mid",
+      "506.mid",
+      "059.mid",
+      "826.mid",
+      "389.mid",
+      "607.mid",
+      "301.mid",
+      "120.mid",
+      "139.mid",
+      "450.mid",
+      "903.mid",
+      "599.mid",
+      "438.mid",
+      "119.mid",
+      "300.mid",
+      "395.mid",
+      "216.mid",
+      "781.mid",
+      "769.mid",
+      "044.mid",
+      "386.mid",
+      "214.mid",
+      "457.mid",
+      "588.mid",
+      "215.mid",
+      "100.mid",
+      "542.mid",
+      "006.mid",
+      "668.mid",
+      "865.mid",
+      "498.mid",
+      "807.mid",
+      "439.mid",
+      "377.mid",
+      "408.mid",
+      "661.mid",
+      "564.mid",
+      "873.mid",
+      "428.mid",
+      "128.mid",
+      "195.mid",
+      "140.mid",
+      "340.mid",
+      "690.mid",
+      "673.mid",
+      "832.mid",
+      "568.mid",
+      "670.mid",
+      "252.mid",
+      "734.mid",
+      "125.mid",
+      "533.mid",
+      "543.mid",
+      "374.mid",
+      "317.mid",
+      "314.mid",
+      "398.mid",
+      "867.mid",
+      "213.mid",
+      "074.mid",
+      "884.mid",
+      "684.mid"
+    ],
+    "test": [
+      "539.mid",
+      "129.mid",
+      "362.mid",
+      "730.mid",
+      "144.mid",
+      "889.mid",
+      "289.mid",
+      "357.mid",
+      "313.mid",
+      "382.mid",
+      "653.mid",
+      "078.mid",
+      "464.mid",
+      "773.mid",
+      "712.mid",
+      "203.mid",
+      "894.mid",
+      "133.mid",
+      "656.mid",
+      "424.mid",
+      "012.mid",
+      "703.mid",
+      "751.mid",
+      "072.mid",
+      "825.mid",
+      "559.mid",
+      "002.mid",
+      "047.mid",
+      "709.mid",
+      "594.mid",
+      "191.mid",
+      "087.mid",
+      "353.mid",
+      "335.mid",
+      "562.mid",
+      "549.mid",
+      "808.mid",
+      "610.mid",
+      "717.mid",
+      "852.mid",
+      "692.mid",
+      "328.mid",
+      "240.mid",
+      "622.mid",
+      "878.mid",
+      "755.mid",
+      "359.mid",
+      "065.mid",
+      "601.mid",
+      "307.mid",
+      "017.mid",
+      "487.mid",
+      "563.mid",
+      "696.mid",
+      "158.mid",
+      "788.mid",
+      "325.mid",
+      "507.mid",
+      "592.mid",
+      "339.mid",
+      "845.mid",
+      "697.mid",
+      "221.mid",
+      "038.mid",
+      "324.mid",
+      "354.mid",
+      "614.mid",
+      "378.mid",
+      "208.mid",
+      "055.mid",
+      "581.mid",
+      "115.mid",
+      "771.mid",
+      "731.mid",
+      "046.mid",
+      "620.mid",
+      "417.mid",
+      "600.mid",
+      "311.mid",
+      "759.mid",
+      "342.mid",
+      "127.mid",
+      "842.mid",
+      "492.mid",
+      "550.mid",
+      "590.mid",
+      "162.mid",
+      "792.mid",
+      "615.mid",
+      "682.mid",
+      "725.mid"
+    ]
+  },
+  "train_transitions": 228309,
+  "test_transitions": 28111,
+  "neural_provenance": {
+    "requested_mode": "trained_neural",
+    "model_family": "flax_factorized_mlp",
+    "model_version": "1.0.0",
+    "manifest_version": 2,
+    "artifact_hashes": {
+      "dataset_split.json": "2984b4985d13a12e5ab2a571038bca70c05da24a7e743bf895508b210477ed90",
+      "model_config.json": "4a8da13dd573355d1a28e7cdf5758e814c716977b898cf661a6f379ccc718851",
+      "training_metrics.json": "9b92ae7c81c1faafb4f5739f129e9ed4b1c2ff9fbad81007aabd5b3fce5cd9c6",
+      "vocabularies.json": "9e3729d185fbea0a17325d4a92db49f9f0f56885a767c7d39427c10dc1233dd2",
+      "weights.msgpack": "1a17d9117d3e875a12ea0b3f25e3560f7d47ba482e7cc0882674b572dfde4c91",
+      "manifest.json": "0eb4c8b2158fa6fb16bad09182b80b8df491b5455d62a56cd974887658db007a"
+    },
+    "runtime": {
+      "device": "cpu",
+      "resolved_device": "cpu:0",
+      "dtype": "float32",
+      "batch_size": 128,
+      "cache_size": 4096,
+      "deterministic": true,
+      "jax_version": "0.12.1",
+      "batch_shape_policy": "power_of_two_capped"
+    }
+  },
+  "ngram_config": {
+    "order": 2,
+    "alpha": 0.1,
+    "strength": 20.0
+  },
+  "offline": {
+    "trained_neural": {
+      "nll": 6.829490702673824,
+      "perplexity": 924.7197352414314,
+      "transitions": 28111
+    },
+    "ngram": {
+      "nll": 7.625856129783648,
+      "perplexity": 2050.5352380459008,
+      "transitions": 28111
+    },
+    "uniform_surrogate": {
+      "nll": 15.638954723458822,
+      "perplexity": 6193151.999999998
+    },
+    "null_prior": {
+      "nll": null,
+      "perplexity": null,
+      "neutral_score": 0.0
+    }
+  },
+  "ngram_validation_trials": [
+    {
+      "alpha": 0.1,
+      "strength": 20,
+      "nll": 7.613199768638548,
+      "perplexity": 2024.7464637963446,
+      "transitions": 29492
+    },
+    {
+      "alpha": 0.01,
+      "strength": 50,
+      "nll": 7.613250700685569,
+      "perplexity": 2024.849590904659,
+      "transitions": 29492
+    },
+    {
+      "alpha": 0.01,
+      "strength": 20,
+      "nll": 7.61330724874021,
+      "perplexity": 2024.9640954474385,
+      "transitions": 29492
+    },
+    {
+      "alpha": 0.1,
+      "strength": 50,
+      "nll": 7.613317496467908,
+      "perplexity": 2024.9848468344148,
+      "transitions": 29492
+    },
+    {
+      "alpha": 0.1,
+      "strength": 10,
+      "nll": 7.613435844584453,
+      "perplexity": 2025.2245141588783,
+      "transitions": 29492
+    },
+    {
+      "alpha": 0.5,
+      "strength": 10,
+      "nll": 7.613539608168702,
+      "perplexity": 2025.4346696164303,
+      "transitions": 29492
+    },
+    {
+      "alpha": 0.5,
+      "strength": 20,
+      "nll": 7.6135557868636505,
+      "perplexity": 2025.467438771168,
+      "transitions": 29492
+    },
+    {
+      "alpha": 0.5,
+      "strength": 5,
+      "nll": 7.613576944919023,
+      "perplexity": 2025.5102941767598,
+      "transitions": 29492
+    },
+    {
+      "alpha": 0.5,
+      "strength": 1,
+      "nll": 7.613639624376005,
+      "perplexity": 2025.637256041019,
+      "transitions": 29492
+    },
+    {
+      "alpha": 0.1,
+      "strength": 5,
+      "nll": 7.613701895946099,
+      "perplexity": 2025.7633995809315,
+      "transitions": 29492
+    },
+    {
+      "alpha": 0.01,
+      "strength": 10,
+      "nll": 7.613727347303652,
+      "perplexity": 2025.8149586656536,
+      "transitions": 29492
+    },
+    {
+      "alpha": 0.5,
+      "strength": 50,
+      "nll": 7.61400252963037,
+      "perplexity": 2026.3725038492505,
+      "transitions": 29492
+    },
+    {
+      "alpha": 0.1,
+      "strength": 1,
+      "nll": 7.614102198220096,
+      "perplexity": 2026.5744796041215,
+      "transitions": 29492
+    },
+    {
+      "alpha": 0.01,
+      "strength": 5,
+      "nll": 7.614229418007696,
+      "perplexity": 2026.8323163795937,
+      "transitions": 29492
+    },
+    {
+      "alpha": 1.0,
+      "strength": 1,
+      "nll": 7.614286098123396,
+      "perplexity": 2026.94720072559,
+      "transitions": 29492
+    },
+    {
+      "alpha": 1.0,
+      "strength": 5,
+      "nll": 7.614305115667438,
+      "perplexity": 2026.9857486497922,
+      "transitions": 29492
+    },
+    {
+      "alpha": 0.01,
+      "strength": 100,
+      "nll": 7.614323648951717,
+      "perplexity": 2027.0233157010205,
+      "transitions": 29492
+    },
+    {
+      "alpha": 1.0,
+      "strength": 10,
+      "nll": 7.614347360850831,
+      "perplexity": 2027.0713808432406,
+      "transitions": 29492
+    },
+    {
+      "alpha": 1.0,
+      "strength": 20,
+      "nll": 7.614479790846181,
+      "perplexity": 2027.3398436726518,
+      "transitions": 29492
+    },
+    {
+      "alpha": 0.1,
+      "strength": 100,
+      "nll": 7.614483815530163,
+      "perplexity": 2027.3480030912672,
+      "transitions": 29492
+    },
+    {
+      "alpha": 1.0,
+      "strength": 50,
+      "nll": 7.615129932531394,
+      "perplexity": 2028.6583303702566,
+      "transitions": 29492
+    },
+    {
+      "alpha": 0.01,
+      "strength": 1,
+      "nll": 7.6153021412763895,
+      "perplexity": 2029.0077131578767,
+      "transitions": 29492
+    },
+    {
+      "alpha": 0.5,
+      "strength": 100,
+      "nll": 7.615396552312056,
+      "perplexity": 2029.1992829204592,
+      "transitions": 29492
+    },
+    {
+      "alpha": 1.0,
+      "strength": 100,
+      "nll": 7.616700412458267,
+      "perplexity": 2031.8468006155076,
+      "transitions": 29492
+    }
+  ],
+  "graph_runs": [
+    {
+      "seed": 42,
+      "beats": 8,
+      "planning_seconds": 7.49907339992933,
+      "graph_states": 269,
+      "sb": {
+        "iterations_run": 4,
+        "converged": true,
+        "final_max_delta": 9.628634201064301e-08,
+        "layer_sizes": [
+          8,
+          25,
+          30,
+          19,
+          31,
+          29,
+          55,
+          64,
+          8
+        ],
+        "pruned_nodes": 0,
+        "effective_entropy": 2.520604803836372,
+        "memory_order": 1,
+        "max_histories_per_state": null
+      },
+      "lambda_data": 1.0,
+      "lambda_gttm": 1.0,
+      "unique_chords": 2,
+      "chord_change_rate": 0.14285714285714285,
+      "structure": {
+        "key_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 8.0,
+            "label": "C"
+          }
+        ],
+        "chord_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "Cmaj"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 8.0,
+            "label": "Cmin"
+          }
+        ],
+        "role_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 3.0,
+            "label": "change"
+          },
+          {
+            "start_time": 3.0,
+            "end_time": 4.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 4.0,
+            "end_time": 6.0,
+            "label": "prep"
+          },
+          {
+            "start_time": 6.0,
+            "end_time": 7.0,
+            "label": "cad"
+          },
+          {
+            "start_time": 7.0,
+            "end_time": 8.0,
+            "label": "prep"
+          }
+        ],
+        "groove_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "straight_8ths"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 2.0,
+            "label": "straight_16ths"
+          },
+          {
+            "start_time": 2.0,
+            "end_time": 3.0,
+            "label": "straight_8ths"
+          },
+          {
+            "start_time": 3.0,
+            "end_time": 8.0,
+            "label": "straight_16ths"
+          }
+        ],
+        "boundaries": [
+          0.0,
+          2.0,
+          4.0,
+          6.0
+        ],
+        "tension_curve": [
+          [
+            0.0,
+            0.15
+          ],
+          [
+            1.0,
+            0.43066666666666664
+          ],
+          [
+            2.0,
+            0.314
+          ],
+          [
+            3.0,
+            0.0
+          ],
+          [
+            4.0,
+            0.28200000000000003
+          ],
+          [
+            5.0,
+            0.132
+          ],
+          [
+            6.0,
+            0.45
+          ],
+          [
+            7.0,
+            0.132
+          ]
+        ],
+        "target_tension_curve": [
+          [
+            0.0,
+            0.2
+          ],
+          [
+            1.0,
+            0.3625
+          ],
+          [
+            2.0,
+            0.5249999999999999
+          ],
+          [
+            3.0,
+            0.6875
+          ],
+          [
+            4.0,
+            0.85
+          ],
+          [
+            5.0,
+            0.7
+          ],
+          [
+            6.0,
+            0.55
+          ],
+          [
+            7.0,
+            0.4
+          ]
+        ],
+        "tension_deviation": {
+          "mean_absolute_error": 0.3150833333333333,
+          "max_absolute_error": 0.6875,
+          "section_errors": {
+            "method_a_single_pass": 0.3150833333333333
+          },
+          "target_peak_time": 4.0,
+          "realized_peak_time": 6.0,
+          "peak_timing_offset": 2.0,
+          "shape_correlation": -0.11516890659508804
+        }
+      },
+      "decoded_score_valid": true,
+      "prior": "null"
+    },
+    {
+      "seed": 42,
+      "beats": 8,
+      "planning_seconds": 13.159211199963465,
+      "graph_states": 325,
+      "sb": {
+        "iterations_run": 5,
+        "converged": true,
+        "final_max_delta": 1.9005775442337836e-07,
+        "layer_sizes": [
+          8,
+          34,
+          50,
+          31,
+          55,
+          38,
+          37,
+          64,
+          8
+        ],
+        "pruned_nodes": 0,
+        "effective_entropy": 2.4460662124885233,
+        "memory_order": 1,
+        "max_histories_per_state": null
+      },
+      "lambda_data": 1.0,
+      "lambda_gttm": 1.0,
+      "unique_chords": 1,
+      "chord_change_rate": 0.0,
+      "structure": {
+        "key_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "C"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 5.0,
+            "label": "G"
+          },
+          {
+            "start_time": 5.0,
+            "end_time": 8.0,
+            "label": "C"
+          }
+        ],
+        "chord_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 8.0,
+            "label": "Cmin"
+          }
+        ],
+        "role_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 2.0,
+            "label": "change"
+          },
+          {
+            "start_time": 2.0,
+            "end_time": 4.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 4.0,
+            "end_time": 5.0,
+            "label": "prep"
+          },
+          {
+            "start_time": 5.0,
+            "end_time": 6.0,
+            "label": "change"
+          },
+          {
+            "start_time": 6.0,
+            "end_time": 7.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 7.0,
+            "end_time": 8.0,
+            "label": "prep"
+          }
+        ],
+        "groove_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "straight_16ths"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 8.0,
+            "label": "straight_8ths"
+          }
+        ],
+        "boundaries": [
+          0.0,
+          4.0
+        ],
+        "tension_curve": [
+          [
+            0.0,
+            0.15
+          ],
+          [
+            1.0,
+            0.364
+          ],
+          [
+            2.0,
+            0.0
+          ],
+          [
+            3.0,
+            0.0
+          ],
+          [
+            4.0,
+            0.28200000000000003
+          ],
+          [
+            5.0,
+            0.364
+          ],
+          [
+            6.0,
+            0.0
+          ],
+          [
+            7.0,
+            0.132
+          ]
+        ],
+        "target_tension_curve": [
+          [
+            0.0,
+            0.2
+          ],
+          [
+            1.0,
+            0.3625
+          ],
+          [
+            2.0,
+            0.5249999999999999
+          ],
+          [
+            3.0,
+            0.6875
+          ],
+          [
+            4.0,
+            0.85
+          ],
+          [
+            5.0,
+            0.7
+          ],
+          [
+            6.0,
+            0.55
+          ],
+          [
+            7.0,
+            0.4
+          ]
+        ],
+        "tension_deviation": {
+          "mean_absolute_error": 0.37324999999999997,
+          "max_absolute_error": 0.6875,
+          "section_errors": {
+            "method_a_single_pass": 0.37324999999999997
+          },
+          "target_peak_time": 4.0,
+          "realized_peak_time": 1.0,
+          "peak_timing_offset": -3.0,
+          "shape_correlation": 0.08066610844543196
+        }
+      },
+      "decoded_score_valid": true,
+      "prior": "ngram"
+    },
+    {
+      "seed": 42,
+      "beats": 8,
+      "planning_seconds": 15.323412699857727,
+      "graph_states": 313,
+      "sb": {
+        "iterations_run": 6,
+        "converged": true,
+        "final_max_delta": 7.094699006060523e-08,
+        "layer_sizes": [
+          8,
+          27,
+          50,
+          33,
+          50,
+          30,
+          43,
+          64,
+          8
+        ],
+        "pruned_nodes": 0,
+        "effective_entropy": 2.2873308246611552,
+        "memory_order": 1,
+        "max_histories_per_state": null
+      },
+      "lambda_data": 1.0,
+      "lambda_gttm": 1.0,
+      "unique_chords": 1,
+      "chord_change_rate": 0.0,
+      "structure": {
+        "key_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "C"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 4.0,
+            "label": "F"
+          },
+          {
+            "start_time": 4.0,
+            "end_time": 8.0,
+            "label": "C"
+          }
+        ],
+        "chord_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 8.0,
+            "label": "Cmaj"
+          }
+        ],
+        "role_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 2.0,
+            "label": "change"
+          },
+          {
+            "start_time": 2.0,
+            "end_time": 3.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 3.0,
+            "end_time": 4.0,
+            "label": "prep"
+          },
+          {
+            "start_time": 4.0,
+            "end_time": 5.0,
+            "label": "change"
+          },
+          {
+            "start_time": 5.0,
+            "end_time": 7.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 7.0,
+            "end_time": 8.0,
+            "label": "prep"
+          }
+        ],
+        "groove_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "straight_8ths"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 2.0,
+            "label": "straight_16ths"
+          },
+          {
+            "start_time": 2.0,
+            "end_time": 8.0,
+            "label": "straight_8ths"
+          }
+        ],
+        "boundaries": [
+          0.0,
+          4.0
+        ],
+        "tension_curve": [
+          [
+            0.0,
+            0.15
+          ],
+          [
+            1.0,
+            0.364
+          ],
+          [
+            2.0,
+            0.0
+          ],
+          [
+            3.0,
+            0.132
+          ],
+          [
+            4.0,
+            0.514
+          ],
+          [
+            5.0,
+            0.0
+          ],
+          [
+            6.0,
+            0.0
+          ],
+          [
+            7.0,
+            0.132
+          ]
+        ],
+        "target_tension_curve": [
+          [
+            0.0,
+            0.2
+          ],
+          [
+            1.0,
+            0.3625
+          ],
+          [
+            2.0,
+            0.5249999999999999
+          ],
+          [
+            3.0,
+            0.6875
+          ],
+          [
+            4.0,
+            0.85
+          ],
+          [
+            5.0,
+            0.7
+          ],
+          [
+            6.0,
+            0.55
+          ],
+          [
+            7.0,
+            0.4
+          ]
+        ],
+        "tension_deviation": {
+          "mean_absolute_error": 0.37324999999999997,
+          "max_absolute_error": 0.7,
+          "section_errors": {
+            "method_a_single_pass": 0.37324999999999997
+          },
+          "target_peak_time": 4.0,
+          "realized_peak_time": 4.0,
+          "peak_timing_offset": 0.0,
+          "shape_correlation": 0.18842244012096088
+        }
+      },
+      "decoded_score_valid": true,
+      "prior": "neural"
+    },
+    {
+      "seed": 43,
+      "beats": 8,
+      "planning_seconds": 7.32891510007903,
+      "graph_states": 260,
+      "sb": {
+        "iterations_run": 4,
+        "converged": true,
+        "final_max_delta": 3.5318418190044554e-07,
+        "layer_sizes": [
+          8,
+          18,
+          36,
+          17,
+          36,
+          27,
+          46,
+          64,
+          8
+        ],
+        "pruned_nodes": 0,
+        "effective_entropy": 2.5938889085184798,
+        "memory_order": 1,
+        "max_histories_per_state": null
+      },
+      "lambda_data": 1.0,
+      "lambda_gttm": 1.0,
+      "unique_chords": 1,
+      "chord_change_rate": 0.0,
+      "structure": {
+        "key_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 8.0,
+            "label": "C"
+          }
+        ],
+        "chord_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 8.0,
+            "label": "Cmaj"
+          }
+        ],
+        "role_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 3.0,
+            "end_time": 4.0,
+            "label": "prep"
+          },
+          {
+            "start_time": 4.0,
+            "end_time": 5.0,
+            "label": "cad"
+          },
+          {
+            "start_time": 5.0,
+            "end_time": 6.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 6.0,
+            "end_time": 8.0,
+            "label": "prep"
+          }
+        ],
+        "groove_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "straight_16ths"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 5.0,
+            "label": "straight_8ths"
+          },
+          {
+            "start_time": 5.0,
+            "end_time": 8.0,
+            "label": "straight_16ths"
+          }
+        ],
+        "boundaries": [
+          0.0,
+          2.0,
+          4.0,
+          6.0
+        ],
+        "tension_curve": [
+          [
+            0.0,
+            0.15
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.049999999999999996
+          ],
+          [
+            3.0,
+            0.132
+          ],
+          [
+            4.0,
+            0.55
+          ],
+          [
+            5.0,
+            0.0
+          ],
+          [
+            6.0,
+            0.182
+          ],
+          [
+            7.0,
+            0.132
+          ]
+        ],
+        "target_tension_curve": [
+          [
+            0.0,
+            0.2
+          ],
+          [
+            1.0,
+            0.3625
+          ],
+          [
+            2.0,
+            0.5249999999999999
+          ],
+          [
+            3.0,
+            0.6875
+          ],
+          [
+            4.0,
+            0.85
+          ],
+          [
+            5.0,
+            0.7
+          ],
+          [
+            6.0,
+            0.55
+          ],
+          [
+            7.0,
+            0.4
+          ]
+        ],
+        "tension_deviation": {
+          "mean_absolute_error": 0.38487499999999997,
+          "max_absolute_error": 0.7,
+          "section_errors": {
+            "method_a_single_pass": 0.38487499999999997
+          },
+          "target_peak_time": 4.0,
+          "realized_peak_time": 4.0,
+          "peak_timing_offset": 0.0,
+          "shape_correlation": 0.4948117357924566
+        }
+      },
+      "decoded_score_valid": true,
+      "prior": "null"
+    },
+    {
+      "seed": 43,
+      "beats": 8,
+      "planning_seconds": 13.269452200038359,
+      "graph_states": 343,
+      "sb": {
+        "iterations_run": 6,
+        "converged": true,
+        "final_max_delta": 7.067100682434102e-08,
+        "layer_sizes": [
+          8,
+          33,
+          55,
+          32,
+          54,
+          40,
+          49,
+          64,
+          8
+        ],
+        "pruned_nodes": 0,
+        "effective_entropy": 2.4109116010431304,
+        "memory_order": 1,
+        "max_histories_per_state": null
+      },
+      "lambda_data": 1.0,
+      "lambda_gttm": 1.0,
+      "unique_chords": 2,
+      "chord_change_rate": 0.14285714285714285,
+      "structure": {
+        "key_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 8.0,
+            "label": "C"
+          }
+        ],
+        "chord_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "Cmin"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 8.0,
+            "label": "Cmaj"
+          }
+        ],
+        "role_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 2.0,
+            "label": "change"
+          },
+          {
+            "start_time": 2.0,
+            "end_time": 5.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 5.0,
+            "end_time": 6.0,
+            "label": "prep"
+          },
+          {
+            "start_time": 6.0,
+            "end_time": 7.0,
+            "label": "cad"
+          },
+          {
+            "start_time": 7.0,
+            "end_time": 8.0,
+            "label": "prep"
+          }
+        ],
+        "groove_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 8.0,
+            "label": "straight_8ths"
+          }
+        ],
+        "boundaries": [
+          0.0,
+          4.0,
+          6.0
+        ],
+        "tension_curve": [
+          [
+            0.0,
+            0.15
+          ],
+          [
+            1.0,
+            0.43066666666666664
+          ],
+          [
+            2.0,
+            0.0
+          ],
+          [
+            3.0,
+            0.0
+          ],
+          [
+            4.0,
+            0.049999999999999996
+          ],
+          [
+            5.0,
+            0.132
+          ],
+          [
+            6.0,
+            0.45
+          ],
+          [
+            7.0,
+            0.132
+          ]
+        ],
+        "target_tension_curve": [
+          [
+            0.0,
+            0.2
+          ],
+          [
+            1.0,
+            0.3625
+          ],
+          [
+            2.0,
+            0.5249999999999999
+          ],
+          [
+            3.0,
+            0.6875
+          ],
+          [
+            4.0,
+            0.85
+          ],
+          [
+            5.0,
+            0.7
+          ],
+          [
+            6.0,
+            0.55
+          ],
+          [
+            7.0,
+            0.4
+          ]
+        ],
+        "tension_deviation": {
+          "mean_absolute_error": 0.3833333333333333,
+          "max_absolute_error": 0.7999999999999999,
+          "section_errors": {
+            "method_a_single_pass": 0.3833333333333333
+          },
+          "target_peak_time": 4.0,
+          "realized_peak_time": 6.0,
+          "peak_timing_offset": 2.0,
+          "shape_correlation": -0.3706907572407514
+        }
+      },
+      "decoded_score_valid": true,
+      "prior": "ngram"
+    },
+    {
+      "seed": 43,
+      "beats": 8,
+      "planning_seconds": 14.778346800012514,
+      "graph_states": 295,
+      "sb": {
+        "iterations_run": 6,
+        "converged": true,
+        "final_max_delta": 1.5091628302599247e-07,
+        "layer_sizes": [
+          8,
+          34,
+          45,
+          25,
+          50,
+          22,
+          39,
+          64,
+          8
+        ],
+        "pruned_nodes": 0,
+        "effective_entropy": 2.35152497664323,
+        "memory_order": 1,
+        "max_histories_per_state": null
+      },
+      "lambda_data": 1.0,
+      "lambda_gttm": 1.0,
+      "unique_chords": 1,
+      "chord_change_rate": 0.0,
+      "structure": {
+        "key_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 8.0,
+            "label": "C"
+          }
+        ],
+        "chord_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 8.0,
+            "label": "Cmin"
+          }
+        ],
+        "role_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 4.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 4.0,
+            "end_time": 8.0,
+            "label": "prep"
+          }
+        ],
+        "groove_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "straight_16ths"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 8.0,
+            "label": "straight_8ths"
+          }
+        ],
+        "boundaries": [
+          0.0,
+          4.0
+        ],
+        "tension_curve": [
+          [
+            0.0,
+            0.15
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0
+          ],
+          [
+            3.0,
+            0.0
+          ],
+          [
+            4.0,
+            0.28200000000000003
+          ],
+          [
+            5.0,
+            0.132
+          ],
+          [
+            6.0,
+            0.132
+          ],
+          [
+            7.0,
+            0.132
+          ]
+        ],
+        "target_tension_curve": [
+          [
+            0.0,
+            0.2
+          ],
+          [
+            1.0,
+            0.3625
+          ],
+          [
+            2.0,
+            0.5249999999999999
+          ],
+          [
+            3.0,
+            0.6875
+          ],
+          [
+            4.0,
+            0.85
+          ],
+          [
+            5.0,
+            0.7
+          ],
+          [
+            6.0,
+            0.55
+          ],
+          [
+            7.0,
+            0.4
+          ]
+        ],
+        "tension_deviation": {
+          "mean_absolute_error": 0.430875,
+          "max_absolute_error": 0.6875,
+          "section_errors": {
+            "method_a_single_pass": 0.430875
+          },
+          "target_peak_time": 4.0,
+          "realized_peak_time": 4.0,
+          "peak_timing_offset": 0.0,
+          "shape_correlation": 0.3087262725842624
+        }
+      },
+      "decoded_score_valid": true,
+      "prior": "neural"
+    },
+    {
+      "seed": 44,
+      "beats": 8,
+      "planning_seconds": 7.08179929992184,
+      "graph_states": 275,
+      "sb": {
+        "iterations_run": 3,
+        "converged": true,
+        "final_max_delta": 2.0999471184168783e-07,
+        "layer_sizes": [
+          8,
+          20,
+          36,
+          14,
+          33,
+          36,
+          56,
+          64,
+          8
+        ],
+        "pruned_nodes": 0,
+        "effective_entropy": 2.4631407501819558,
+        "memory_order": 1,
+        "max_histories_per_state": null
+      },
+      "lambda_data": 1.0,
+      "lambda_gttm": 1.0,
+      "unique_chords": 1,
+      "chord_change_rate": 0.0,
+      "structure": {
+        "key_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "C"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 2.0,
+            "label": "G"
+          },
+          {
+            "start_time": 2.0,
+            "end_time": 8.0,
+            "label": "C"
+          }
+        ],
+        "chord_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 8.0,
+            "label": "Cmin"
+          }
+        ],
+        "role_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 3.0,
+            "label": "change"
+          },
+          {
+            "start_time": 3.0,
+            "end_time": 4.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 4.0,
+            "end_time": 6.0,
+            "label": "prep"
+          },
+          {
+            "start_time": 6.0,
+            "end_time": 7.0,
+            "label": "cad"
+          },
+          {
+            "start_time": 7.0,
+            "end_time": 8.0,
+            "label": "prep"
+          }
+        ],
+        "groove_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 8.0,
+            "label": "straight_8ths"
+          }
+        ],
+        "boundaries": [
+          0.0,
+          2.0,
+          4.0,
+          6.0
+        ],
+        "tension_curve": [
+          [
+            0.0,
+            0.15
+          ],
+          [
+            1.0,
+            0.364
+          ],
+          [
+            2.0,
+            0.41400000000000003
+          ],
+          [
+            3.0,
+            0.0
+          ],
+          [
+            4.0,
+            0.28200000000000003
+          ],
+          [
+            5.0,
+            0.132
+          ],
+          [
+            6.0,
+            0.45
+          ],
+          [
+            7.0,
+            0.132
+          ]
+        ],
+        "target_tension_curve": [
+          [
+            0.0,
+            0.2
+          ],
+          [
+            1.0,
+            0.3625
+          ],
+          [
+            2.0,
+            0.5249999999999999
+          ],
+          [
+            3.0,
+            0.6875
+          ],
+          [
+            4.0,
+            0.85
+          ],
+          [
+            5.0,
+            0.7
+          ],
+          [
+            6.0,
+            0.55
+          ],
+          [
+            7.0,
+            0.4
+          ]
+        ],
+        "tension_deviation": {
+          "mean_absolute_error": 0.29424999999999996,
+          "max_absolute_error": 0.6875,
+          "section_errors": {
+            "method_a_single_pass": 0.29424999999999996
+          },
+          "target_peak_time": 4.0,
+          "realized_peak_time": 6.0,
+          "peak_timing_offset": 2.0,
+          "shape_correlation": -0.06945470683973608
+        }
+      },
+      "decoded_score_valid": true,
+      "prior": "null"
+    },
+    {
+      "seed": 44,
+      "beats": 8,
+      "planning_seconds": 34.841124000027776,
+      "graph_states": 336,
+      "sb": {
+        "iterations_run": 7,
+        "converged": true,
+        "final_max_delta": 1.834072094197836e-07,
+        "layer_sizes": [
+          8,
+          31,
+          57,
+          35,
+          54,
+          36,
+          43,
+          64,
+          8
+        ],
+        "pruned_nodes": 0,
+        "effective_entropy": 2.525312257070841,
+        "memory_order": 1,
+        "max_histories_per_state": null
+      },
+      "lambda_data": 1.0,
+      "lambda_gttm": 1.0,
+      "unique_chords": 1,
+      "chord_change_rate": 0.0,
+      "structure": {
+        "key_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 2.0,
+            "label": "C"
+          },
+          {
+            "start_time": 2.0,
+            "end_time": 8.0,
+            "label": "F"
+          }
+        ],
+        "chord_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 8.0,
+            "label": "Cmin"
+          }
+        ],
+        "role_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 2.0,
+            "label": "prep"
+          },
+          {
+            "start_time": 2.0,
+            "end_time": 3.0,
+            "label": "change"
+          },
+          {
+            "start_time": 3.0,
+            "end_time": 4.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 4.0,
+            "end_time": 5.0,
+            "label": "change"
+          },
+          {
+            "start_time": 5.0,
+            "end_time": 7.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 7.0,
+            "end_time": 8.0,
+            "label": "prep"
+          }
+        ],
+        "groove_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 8.0,
+            "label": "straight_8ths"
+          }
+        ],
+        "boundaries": [
+          0.0,
+          2.0,
+          4.0
+        ],
+        "tension_curve": [
+          [
+            0.0,
+            0.15
+          ],
+          [
+            1.0,
+            0.132
+          ],
+          [
+            2.0,
+            0.41400000000000003
+          ],
+          [
+            3.0,
+            0.0
+          ],
+          [
+            4.0,
+            0.41400000000000003
+          ],
+          [
+            5.0,
+            0.0
+          ],
+          [
+            6.0,
+            0.0
+          ],
+          [
+            7.0,
+            0.132
+          ]
+        ],
+        "target_tension_curve": [
+          [
+            0.0,
+            0.2
+          ],
+          [
+            1.0,
+            0.3625
+          ],
+          [
+            2.0,
+            0.5249999999999999
+          ],
+          [
+            3.0,
+            0.6875
+          ],
+          [
+            4.0,
+            0.85
+          ],
+          [
+            5.0,
+            0.7
+          ],
+          [
+            6.0,
+            0.55
+          ],
+          [
+            7.0,
+            0.4
+          ]
+        ],
+        "tension_deviation": {
+          "mean_absolute_error": 0.379125,
+          "max_absolute_error": 0.7,
+          "section_errors": {
+            "method_a_single_pass": 0.379125
+          },
+          "target_peak_time": 4.0,
+          "realized_peak_time": 2.0,
+          "peak_timing_offset": -2.0,
+          "shape_correlation": 0.14276393528020162
+        }
+      },
+      "decoded_score_valid": true,
+      "prior": "ngram"
+    },
+    {
+      "seed": 44,
+      "beats": 8,
+      "planning_seconds": 17.044931499985978,
+      "graph_states": 333,
+      "sb": {
+        "iterations_run": 4,
+        "converged": true,
+        "final_max_delta": 3.4985786712127265e-07,
+        "layer_sizes": [
+          8,
+          29,
+          54,
+          32,
+          55,
+          36,
+          47,
+          64,
+          8
+        ],
+        "pruned_nodes": 0,
+        "effective_entropy": 1.985814330310415,
+        "memory_order": 1,
+        "max_histories_per_state": null
+      },
+      "lambda_data": 1.0,
+      "lambda_gttm": 1.0,
+      "unique_chords": 2,
+      "chord_change_rate": 0.2857142857142857,
+      "structure": {
+        "key_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "C"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 2.0,
+            "label": "F"
+          },
+          {
+            "start_time": 2.0,
+            "end_time": 8.0,
+            "label": "C"
+          }
+        ],
+        "chord_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "label": "Cmin"
+          },
+          {
+            "start_time": 3.0,
+            "end_time": 4.0,
+            "label": "C7"
+          },
+          {
+            "start_time": 4.0,
+            "end_time": 8.0,
+            "label": "Cmin"
+          }
+        ],
+        "role_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 3.0,
+            "label": "change"
+          },
+          {
+            "start_time": 3.0,
+            "end_time": 4.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 4.0,
+            "end_time": 5.0,
+            "label": "change"
+          },
+          {
+            "start_time": 5.0,
+            "end_time": 7.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 7.0,
+            "end_time": 8.0,
+            "label": "prep"
+          }
+        ],
+        "groove_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "straight_16ths"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 8.0,
+            "label": "straight_8ths"
+          }
+        ],
+        "boundaries": [
+          0.0,
+          4.0
+        ],
+        "tension_curve": [
+          [
+            0.0,
+            0.15
+          ],
+          [
+            1.0,
+            0.364
+          ],
+          [
+            2.0,
+            0.364
+          ],
+          [
+            3.0,
+            0.1875
+          ],
+          [
+            4.0,
+            0.5515
+          ],
+          [
+            5.0,
+            0.0
+          ],
+          [
+            6.0,
+            0.0
+          ],
+          [
+            7.0,
+            0.132
+          ]
+        ],
+        "target_tension_curve": [
+          [
+            0.0,
+            0.2
+          ],
+          [
+            1.0,
+            0.3625
+          ],
+          [
+            2.0,
+            0.5249999999999999
+          ],
+          [
+            3.0,
+            0.6875
+          ],
+          [
+            4.0,
+            0.85
+          ],
+          [
+            5.0,
+            0.7
+          ],
+          [
+            6.0,
+            0.55
+          ],
+          [
+            7.0,
+            0.4
+          ]
+        ],
+        "tension_deviation": {
+          "mean_absolute_error": 0.316125,
+          "max_absolute_error": 0.7,
+          "section_errors": {
+            "method_a_single_pass": 0.316125
+          },
+          "target_peak_time": 4.0,
+          "realized_peak_time": 4.0,
+          "peak_timing_offset": 0.0,
+          "shape_correlation": 0.24177287864477418
+        }
+      },
+      "decoded_score_valid": true,
+      "prior": "neural"
+    }
+  ]
+}

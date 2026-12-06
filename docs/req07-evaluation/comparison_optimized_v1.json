@@ -1,0 +1,1773 @@
+{
+  "dataset_split": {
+    "train": [
+      "658.mid",
+      "181.mid",
+      "435.mid",
+      "497.mid",
+      "715.mid",
+      "900.mid",
+      "815.mid",
+      "580.mid",
+      "418.mid",
+      "426.mid",
+      "056.mid",
+      "084.mid",
+      "136.mid",
+      "625.mid",
+      "589.mid",
+      "026.mid",
+      "099.mid",
+      "512.mid",
+      "861.mid",
+      "758.mid",
+      "172.mid",
+      "308.mid",
+      "200.mid",
+      "037.mid",
+      "854.mid",
+      "062.mid",
+      "469.mid",
+      "410.mid",
+      "786.mid",
+      "675.mid",
+      "298.mid",
+      "827.mid",
+      "151.mid",
+      "640.mid",
+      "416.mid",
+      "735.mid",
+      "687.mid",
+      "677.mid",
+      "798.mid",
+      "039.mid",
+      "153.mid",
+      "905.mid",
+      "518.mid",
+      "008.mid",
+      "225.mid",
+      "875.mid",
+      "368.mid",
+      "316.mid",
+      "351.mid",
+      "754.mid",
+      "143.mid",
+      "560.mid",
+      "740.mid",
+      "052.mid",
+      "573.mid",
+      "604.mid",
+      "244.mid",
+      "840.mid",
+      "802.mid",
+      "391.mid",
+      "685.mid",
+      "231.mid",
+      "083.mid",
+      "194.mid",
+      "303.mid",
+      "857.mid",
+      "117.mid",
+      "097.mid",
+      "824.mid",
+      "364.mid",
+      "729.mid",
+      "726.mid",
+      "249.mid",
+      "720.mid",
+      "269.mid",
+      "132.mid",
+      "332.mid",
+      "381.mid",
+      "836.mid",
+      "647.mid"
+    ],
+    "validation": [
+      "242.mid",
+      "396.mid",
+      "574.mid",
+      "355.mid",
+      "180.mid",
+      "593.mid",
+      "596.mid",
+      "067.mid",
+      "890.mid",
+      "777.mid"
+    ],
+    "test": [
+      "539.mid",
+      "129.mid",
+      "362.mid",
+      "730.mid",
+      "144.mid",
+      "889.mid",
+      "289.mid",
+      "357.mid",
+      "313.mid",
+      "382.mid"
+    ]
+  },
+  "train_transitions": 24926,
+  "test_transitions": 3113,
+  "neural_provenance": {
+    "requested_mode": "trained_neural",
+    "model_family": "flax_factorized_mlp",
+    "model_version": "1.0.0",
+    "manifest_version": 2,
+    "artifact_hashes": {
+      "dataset_split.json": "53aa155130e405e7384ce9d88e19df69d637b320bc35cf94af6d7c9cb71aedf2",
+      "model_config.json": "4a8da13dd573355d1a28e7cdf5758e814c716977b898cf661a6f379ccc718851",
+      "training_metrics.json": "cc52882ea032d169bdfebc675f6c7343d442e913fcd983a79fc3db0bdf6a591b",
+      "vocabularies.json": "9e3729d185fbea0a17325d4a92db49f9f0f56885a767c7d39427c10dc1233dd2",
+      "weights.msgpack": "e844a3ce5eccda7744e056a3f2e525915ea245a681ba76a6d74c4419d0f236f4",
+      "manifest.json": "872a1709883464990be8f5b92789d3dc4909727cf2ab313cce856687bf551240"
+    },
+    "runtime": {
+      "device": "cpu",
+      "resolved_device": "cpu:0",
+      "dtype": "float32",
+      "batch_size": 128,
+      "cache_size": 4096,
+      "deterministic": true,
+      "jax_version": "0.12.1",
+      "batch_shape_policy": "power_of_two_capped"
+    }
+  },
+  "ngram_config": {
+    "order": 2,
+    "alpha": 0.1,
+    "strength": 20.0
+  },
+  "offline": {
+    "trained_neural": {
+      "nll": 6.89451142330332,
+      "perplexity": 986.8434582948785,
+      "transitions": 3113
+    },
+    "ngram": {
+      "nll": 7.581213537149836,
+      "perplexity": 1961.0072771932955,
+      "transitions": 3113
+    },
+    "uniform_surrogate": {
+      "nll": 15.638954723458822,
+      "perplexity": 6193151.999999998
+    },
+    "null_prior": {
+      "nll": null,
+      "perplexity": null,
+      "neutral_score": 0.0
+    }
+  },
+  "graph_runs": [
+    {
+      "seed": 42,
+      "beats": 8,
+      "planning_seconds": 20.926781400106847,
+      "graph_states": 269,
+      "sb": {
+        "iterations_run": 4,
+        "converged": true,
+        "final_max_delta": 9.628634201064301e-08,
+        "layer_sizes": [
+          8,
+          25,
+          30,
+          19,
+          31,
+          29,
+          55,
+          64,
+          8
+        ],
+        "pruned_nodes": 0,
+        "effective_entropy": 2.520604803836372,
+        "memory_order": 1,
+        "max_histories_per_state": null
+      },
+      "unique_chords": 2,
+      "chord_change_rate": 0.14285714285714285,
+      "structure": {
+        "key_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 8.0,
+            "label": "C"
+          }
+        ],
+        "chord_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "Cmaj"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 8.0,
+            "label": "Cmin"
+          }
+        ],
+        "role_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 3.0,
+            "label": "change"
+          },
+          {
+            "start_time": 3.0,
+            "end_time": 4.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 4.0,
+            "end_time": 6.0,
+            "label": "prep"
+          },
+          {
+            "start_time": 6.0,
+            "end_time": 7.0,
+            "label": "cad"
+          },
+          {
+            "start_time": 7.0,
+            "end_time": 8.0,
+            "label": "prep"
+          }
+        ],
+        "groove_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "straight_8ths"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 2.0,
+            "label": "straight_16ths"
+          },
+          {
+            "start_time": 2.0,
+            "end_time": 3.0,
+            "label": "straight_8ths"
+          },
+          {
+            "start_time": 3.0,
+            "end_time": 8.0,
+            "label": "straight_16ths"
+          }
+        ],
+        "boundaries": [
+          0.0,
+          2.0,
+          4.0,
+          6.0
+        ],
+        "tension_curve": [
+          [
+            0.0,
+            0.15
+          ],
+          [
+            1.0,
+            0.43066666666666664
+          ],
+          [
+            2.0,
+            0.314
+          ],
+          [
+            3.0,
+            0.0
+          ],
+          [
+            4.0,
+            0.28200000000000003
+          ],
+          [
+            5.0,
+            0.132
+          ],
+          [
+            6.0,
+            0.45
+          ],
+          [
+            7.0,
+            0.132
+          ]
+        ],
+        "target_tension_curve": [
+          [
+            0.0,
+            0.2
+          ],
+          [
+            1.0,
+            0.3625
+          ],
+          [
+            2.0,
+            0.5249999999999999
+          ],
+          [
+            3.0,
+            0.6875
+          ],
+          [
+            4.0,
+            0.85
+          ],
+          [
+            5.0,
+            0.7
+          ],
+          [
+            6.0,
+            0.55
+          ],
+          [
+            7.0,
+            0.4
+          ]
+        ],
+        "tension_deviation": {
+          "mean_absolute_error": 0.3150833333333333,
+          "max_absolute_error": 0.6875,
+          "section_errors": {
+            "method_a_single_pass": 0.3150833333333333
+          },
+          "target_peak_time": 4.0,
+          "realized_peak_time": 6.0,
+          "peak_timing_offset": 2.0,
+          "shape_correlation": -0.11516890659508804
+        }
+      },
+      "decoded_score_valid": true,
+      "prior": "null"
+    },
+    {
+      "seed": 42,
+      "beats": 8,
+      "planning_seconds": 23.581914500100538,
+      "graph_states": 345,
+      "sb": {
+        "iterations_run": 9,
+        "converged": true,
+        "final_max_delta": 4.0947208646002764e-07,
+        "layer_sizes": [
+          8,
+          36,
+          53,
+          37,
+          52,
+          42,
+          45,
+          64,
+          8
+        ],
+        "pruned_nodes": 0,
+        "effective_entropy": 2.2386315886449424,
+        "memory_order": 1,
+        "max_histories_per_state": null
+      },
+      "unique_chords": 1,
+      "chord_change_rate": 0.0,
+      "structure": {
+        "key_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 8.0,
+            "label": "C"
+          }
+        ],
+        "chord_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 8.0,
+            "label": "Cmaj"
+          }
+        ],
+        "role_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 4.0,
+            "label": "prep"
+          },
+          {
+            "start_time": 4.0,
+            "end_time": 5.0,
+            "label": "cad"
+          },
+          {
+            "start_time": 5.0,
+            "end_time": 7.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 7.0,
+            "end_time": 8.0,
+            "label": "prep"
+          }
+        ],
+        "groove_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "straight_16ths"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 8.0,
+            "label": "straight_8ths"
+          }
+        ],
+        "boundaries": [
+          0.0,
+          2.0,
+          4.0,
+          6.0
+        ],
+        "tension_curve": [
+          [
+            0.0,
+            0.15
+          ],
+          [
+            1.0,
+            0.132
+          ],
+          [
+            2.0,
+            0.182
+          ],
+          [
+            3.0,
+            0.132
+          ],
+          [
+            4.0,
+            0.55
+          ],
+          [
+            5.0,
+            0.0
+          ],
+          [
+            6.0,
+            0.049999999999999996
+          ],
+          [
+            7.0,
+            0.132
+          ]
+        ],
+        "target_tension_curve": [
+          [
+            0.0,
+            0.2
+          ],
+          [
+            1.0,
+            0.3625
+          ],
+          [
+            2.0,
+            0.5249999999999999
+          ],
+          [
+            3.0,
+            0.6875
+          ],
+          [
+            4.0,
+            0.85
+          ],
+          [
+            5.0,
+            0.7
+          ],
+          [
+            6.0,
+            0.55
+          ],
+          [
+            7.0,
+            0.4
+          ]
+        ],
+        "tension_deviation": {
+          "mean_absolute_error": 0.36837499999999995,
+          "max_absolute_error": 0.7,
+          "section_errors": {
+            "method_a_single_pass": 0.36837499999999995
+          },
+          "target_peak_time": 4.0,
+          "realized_peak_time": 4.0,
+          "peak_timing_offset": 0.0,
+          "shape_correlation": 0.41867205485501485
+        }
+      },
+      "decoded_score_valid": true,
+      "prior": "ngram"
+    },
+    {
+      "seed": 42,
+      "beats": 8,
+      "planning_seconds": 42.878500799881294,
+      "graph_states": 312,
+      "sb": {
+        "iterations_run": 6,
+        "converged": true,
+        "final_max_delta": 7.424475079176318e-08,
+        "layer_sizes": [
+          8,
+          30,
+          55,
+          27,
+          51,
+          29,
+          40,
+          64,
+          8
+        ],
+        "pruned_nodes": 0,
+        "effective_entropy": 2.3619065124522747,
+        "memory_order": 1,
+        "max_histories_per_state": null
+      },
+      "unique_chords": 2,
+      "chord_change_rate": 0.14285714285714285,
+      "structure": {
+        "key_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "C"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 2.0,
+            "label": "G"
+          },
+          {
+            "start_time": 2.0,
+            "end_time": 6.0,
+            "label": "C"
+          },
+          {
+            "start_time": 6.0,
+            "end_time": 7.0,
+            "label": "F"
+          },
+          {
+            "start_time": 7.0,
+            "end_time": 8.0,
+            "label": "C"
+          }
+        ],
+        "chord_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "label": "Cmin"
+          },
+          {
+            "start_time": 3.0,
+            "end_time": 8.0,
+            "label": "Cmaj"
+          }
+        ],
+        "role_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 3.0,
+            "label": "change"
+          },
+          {
+            "start_time": 3.0,
+            "end_time": 4.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 4.0,
+            "end_time": 5.0,
+            "label": "change"
+          },
+          {
+            "start_time": 5.0,
+            "end_time": 6.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 6.0,
+            "end_time": 8.0,
+            "label": "change"
+          }
+        ],
+        "groove_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "straight_16ths"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 8.0,
+            "label": "straight_8ths"
+          }
+        ],
+        "boundaries": [
+          0.0,
+          4.0
+        ],
+        "tension_curve": [
+          [
+            0.0,
+            0.15
+          ],
+          [
+            1.0,
+            0.364
+          ],
+          [
+            2.0,
+            0.364
+          ],
+          [
+            3.0,
+            0.16666666666666666
+          ],
+          [
+            4.0,
+            0.41400000000000003
+          ],
+          [
+            5.0,
+            0.0
+          ],
+          [
+            6.0,
+            0.364
+          ],
+          [
+            7.0,
+            0.364
+          ]
+        ],
+        "target_tension_curve": [
+          [
+            0.0,
+            0.2
+          ],
+          [
+            1.0,
+            0.3625
+          ],
+          [
+            2.0,
+            0.5249999999999999
+          ],
+          [
+            3.0,
+            0.6875
+          ],
+          [
+            4.0,
+            0.85
+          ],
+          [
+            5.0,
+            0.7
+          ],
+          [
+            6.0,
+            0.55
+          ],
+          [
+            7.0,
+            0.4
+          ]
+        ],
+        "tension_deviation": {
+          "mean_absolute_error": 0.2614166666666667,
+          "max_absolute_error": 0.7,
+          "section_errors": {
+            "method_a_single_pass": 0.2614166666666667
+          },
+          "target_peak_time": 4.0,
+          "realized_peak_time": 4.0,
+          "peak_timing_offset": 0.0,
+          "shape_correlation": -0.014489083124757269
+        }
+      },
+      "decoded_score_valid": true,
+      "prior": "neural"
+    },
+    {
+      "seed": 43,
+      "beats": 8,
+      "planning_seconds": 22.69154729996808,
+      "graph_states": 260,
+      "sb": {
+        "iterations_run": 4,
+        "converged": true,
+        "final_max_delta": 3.5318418190044554e-07,
+        "layer_sizes": [
+          8,
+          18,
+          36,
+          17,
+          36,
+          27,
+          46,
+          64,
+          8
+        ],
+        "pruned_nodes": 0,
+        "effective_entropy": 2.5938889085184798,
+        "memory_order": 1,
+        "max_histories_per_state": null
+      },
+      "unique_chords": 1,
+      "chord_change_rate": 0.0,
+      "structure": {
+        "key_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 8.0,
+            "label": "C"
+          }
+        ],
+        "chord_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 8.0,
+            "label": "Cmaj"
+          }
+        ],
+        "role_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 3.0,
+            "end_time": 4.0,
+            "label": "prep"
+          },
+          {
+            "start_time": 4.0,
+            "end_time": 5.0,
+            "label": "cad"
+          },
+          {
+            "start_time": 5.0,
+            "end_time": 6.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 6.0,
+            "end_time": 8.0,
+            "label": "prep"
+          }
+        ],
+        "groove_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "straight_16ths"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 5.0,
+            "label": "straight_8ths"
+          },
+          {
+            "start_time": 5.0,
+            "end_time": 8.0,
+            "label": "straight_16ths"
+          }
+        ],
+        "boundaries": [
+          0.0,
+          2.0,
+          4.0,
+          6.0
+        ],
+        "tension_curve": [
+          [
+            0.0,
+            0.15
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.049999999999999996
+          ],
+          [
+            3.0,
+            0.132
+          ],
+          [
+            4.0,
+            0.55
+          ],
+          [
+            5.0,
+            0.0
+          ],
+          [
+            6.0,
+            0.182
+          ],
+          [
+            7.0,
+            0.132
+          ]
+        ],
+        "target_tension_curve": [
+          [
+            0.0,
+            0.2
+          ],
+          [
+            1.0,
+            0.3625
+          ],
+          [
+            2.0,
+            0.5249999999999999
+          ],
+          [
+            3.0,
+            0.6875
+          ],
+          [
+            4.0,
+            0.85
+          ],
+          [
+            5.0,
+            0.7
+          ],
+          [
+            6.0,
+            0.55
+          ],
+          [
+            7.0,
+            0.4
+          ]
+        ],
+        "tension_deviation": {
+          "mean_absolute_error": 0.38487499999999997,
+          "max_absolute_error": 0.7,
+          "section_errors": {
+            "method_a_single_pass": 0.38487499999999997
+          },
+          "target_peak_time": 4.0,
+          "realized_peak_time": 4.0,
+          "peak_timing_offset": 0.0,
+          "shape_correlation": 0.4948117357924566
+        }
+      },
+      "decoded_score_valid": true,
+      "prior": "null"
+    },
+    {
+      "seed": 43,
+      "beats": 8,
+      "planning_seconds": 29.039682400180027,
+      "graph_states": 345,
+      "sb": {
+        "iterations_run": 8,
+        "converged": true,
+        "final_max_delta": 6.523480227116352e-07,
+        "layer_sizes": [
+          8,
+          36,
+          50,
+          38,
+          53,
+          45,
+          43,
+          64,
+          8
+        ],
+        "pruned_nodes": 0,
+        "effective_entropy": 2.0973326773636507,
+        "memory_order": 1,
+        "max_histories_per_state": null
+      },
+      "unique_chords": 1,
+      "chord_change_rate": 0.0,
+      "structure": {
+        "key_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 8.0,
+            "label": "C"
+          }
+        ],
+        "chord_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 8.0,
+            "label": "Cmin"
+          }
+        ],
+        "role_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 2.0,
+            "label": "prep"
+          },
+          {
+            "start_time": 2.0,
+            "end_time": 3.0,
+            "label": "cad"
+          },
+          {
+            "start_time": 3.0,
+            "end_time": 4.0,
+            "label": "prep"
+          },
+          {
+            "start_time": 4.0,
+            "end_time": 5.0,
+            "label": "change"
+          },
+          {
+            "start_time": 5.0,
+            "end_time": 7.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 7.0,
+            "end_time": 8.0,
+            "label": "prep"
+          }
+        ],
+        "groove_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "straight_16ths"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 8.0,
+            "label": "straight_8ths"
+          }
+        ],
+        "boundaries": [
+          0.0,
+          2.0,
+          4.0,
+          6.0
+        ],
+        "tension_curve": [
+          [
+            0.0,
+            0.15
+          ],
+          [
+            1.0,
+            0.132
+          ],
+          [
+            2.0,
+            0.45
+          ],
+          [
+            3.0,
+            0.132
+          ],
+          [
+            4.0,
+            0.314
+          ],
+          [
+            5.0,
+            0.0
+          ],
+          [
+            6.0,
+            0.049999999999999996
+          ],
+          [
+            7.0,
+            0.132
+          ]
+        ],
+        "target_tension_curve": [
+          [
+            0.0,
+            0.2
+          ],
+          [
+            1.0,
+            0.3625
+          ],
+          [
+            2.0,
+            0.5249999999999999
+          ],
+          [
+            3.0,
+            0.6875
+          ],
+          [
+            4.0,
+            0.85
+          ],
+          [
+            5.0,
+            0.7
+          ],
+          [
+            6.0,
+            0.55
+          ],
+          [
+            7.0,
+            0.4
+          ]
+        ],
+        "tension_deviation": {
+          "mean_absolute_error": 0.364375,
+          "max_absolute_error": 0.7,
+          "section_errors": {
+            "method_a_single_pass": 0.364375
+          },
+          "target_peak_time": 4.0,
+          "realized_peak_time": 2.0,
+          "peak_timing_offset": -2.0,
+          "shape_correlation": 0.11840468002821038
+        }
+      },
+      "decoded_score_valid": true,
+      "prior": "ngram"
+    },
+    {
+      "seed": 43,
+      "beats": 8,
+      "planning_seconds": 33.34417950012721,
+      "graph_states": 310,
+      "sb": {
+        "iterations_run": 6,
+        "converged": true,
+        "final_max_delta": 8.090124321569192e-07,
+        "layer_sizes": [
+          8,
+          22,
+          51,
+          35,
+          57,
+          22,
+          43,
+          64,
+          8
+        ],
+        "pruned_nodes": 0,
+        "effective_entropy": 2.246613168835642,
+        "memory_order": 1,
+        "max_histories_per_state": null
+      },
+      "unique_chords": 3,
+      "chord_change_rate": 0.2857142857142857,
+      "structure": {
+        "key_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 8.0,
+            "label": "C"
+          }
+        ],
+        "chord_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "Cmaj"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 2.0,
+            "label": "C7"
+          },
+          {
+            "start_time": 2.0,
+            "end_time": 8.0,
+            "label": "Cmin"
+          }
+        ],
+        "role_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 3.0,
+            "label": "change"
+          },
+          {
+            "start_time": 3.0,
+            "end_time": 7.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 7.0,
+            "end_time": 8.0,
+            "label": "prep"
+          }
+        ],
+        "groove_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "straight_8ths"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 2.0,
+            "label": "straight_16ths"
+          },
+          {
+            "start_time": 2.0,
+            "end_time": 8.0,
+            "label": "straight_8ths"
+          }
+        ],
+        "boundaries": [
+          0.0,
+          4.0
+        ],
+        "tension_curve": [
+          [
+            0.0,
+            0.15
+          ],
+          [
+            1.0,
+            0.389
+          ],
+          [
+            2.0,
+            0.4515
+          ],
+          [
+            3.0,
+            0.0
+          ],
+          [
+            4.0,
+            0.049999999999999996
+          ],
+          [
+            5.0,
+            0.0
+          ],
+          [
+            6.0,
+            0.0
+          ],
+          [
+            7.0,
+            0.132
+          ]
+        ],
+        "target_tension_curve": [
+          [
+            0.0,
+            0.2
+          ],
+          [
+            1.0,
+            0.3625
+          ],
+          [
+            2.0,
+            0.5249999999999999
+          ],
+          [
+            3.0,
+            0.6875
+          ],
+          [
+            4.0,
+            0.85
+          ],
+          [
+            5.0,
+            0.7
+          ],
+          [
+            6.0,
+            0.55
+          ],
+          [
+            7.0,
+            0.4
+          ]
+        ],
+        "tension_deviation": {
+          "mean_absolute_error": 0.3944375,
+          "max_absolute_error": 0.7999999999999999,
+          "section_errors": {
+            "method_a_single_pass": 0.3944375
+          },
+          "target_peak_time": 4.0,
+          "realized_peak_time": 2.0,
+          "peak_timing_offset": -2.0,
+          "shape_correlation": -0.46554940740318507
+        }
+      },
+      "decoded_score_valid": true,
+      "prior": "neural"
+    },
+    {
+      "seed": 44,
+      "beats": 8,
+      "planning_seconds": 23.112837500171736,
+      "graph_states": 275,
+      "sb": {
+        "iterations_run": 3,
+        "converged": true,
+        "final_max_delta": 2.0999471184168783e-07,
+        "layer_sizes": [
+          8,
+          20,
+          36,
+          14,
+          33,
+          36,
+          56,
+          64,
+          8
+        ],
+        "pruned_nodes": 0,
+        "effective_entropy": 2.4631407501819558,
+        "memory_order": 1,
+        "max_histories_per_state": null
+      },
+      "unique_chords": 1,
+      "chord_change_rate": 0.0,
+      "structure": {
+        "key_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "C"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 2.0,
+            "label": "G"
+          },
+          {
+            "start_time": 2.0,
+            "end_time": 8.0,
+            "label": "C"
+          }
+        ],
+        "chord_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 8.0,
+            "label": "Cmin"
+          }
+        ],
+        "role_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 3.0,
+            "label": "change"
+          },
+          {
+            "start_time": 3.0,
+            "end_time": 4.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 4.0,
+            "end_time": 6.0,
+            "label": "prep"
+          },
+          {
+            "start_time": 6.0,
+            "end_time": 7.0,
+            "label": "cad"
+          },
+          {
+            "start_time": 7.0,
+            "end_time": 8.0,
+            "label": "prep"
+          }
+        ],
+        "groove_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 8.0,
+            "label": "straight_8ths"
+          }
+        ],
+        "boundaries": [
+          0.0,
+          2.0,
+          4.0,
+          6.0
+        ],
+        "tension_curve": [
+          [
+            0.0,
+            0.15
+          ],
+          [
+            1.0,
+            0.364
+          ],
+          [
+            2.0,
+            0.41400000000000003
+          ],
+          [
+            3.0,
+            0.0
+          ],
+          [
+            4.0,
+            0.28200000000000003
+          ],
+          [
+            5.0,
+            0.132
+          ],
+          [
+            6.0,
+            0.45
+          ],
+          [
+            7.0,
+            0.132
+          ]
+        ],
+        "target_tension_curve": [
+          [
+            0.0,
+            0.2
+          ],
+          [
+            1.0,
+            0.3625
+          ],
+          [
+            2.0,
+            0.5249999999999999
+          ],
+          [
+            3.0,
+            0.6875
+          ],
+          [
+            4.0,
+            0.85
+          ],
+          [
+            5.0,
+            0.7
+          ],
+          [
+            6.0,
+            0.55
+          ],
+          [
+            7.0,
+            0.4
+          ]
+        ],
+        "tension_deviation": {
+          "mean_absolute_error": 0.29424999999999996,
+          "max_absolute_error": 0.6875,
+          "section_errors": {
+            "method_a_single_pass": 0.29424999999999996
+          },
+          "target_peak_time": 4.0,
+          "realized_peak_time": 6.0,
+          "peak_timing_offset": 2.0,
+          "shape_correlation": -0.06945470683973608
+        }
+      },
+      "decoded_score_valid": true,
+      "prior": "null"
+    },
+    {
+      "seed": 44,
+      "beats": 8,
+      "planning_seconds": 41.53441060008481,
+      "graph_states": 345,
+      "sb": {
+        "iterations_run": 9,
+        "converged": true,
+        "final_max_delta": 8.98300793306106e-07,
+        "layer_sizes": [
+          8,
+          33,
+          51,
+          35,
+          57,
+          45,
+          44,
+          64,
+          8
+        ],
+        "pruned_nodes": 0,
+        "effective_entropy": 2.1588624420939437,
+        "memory_order": 1,
+        "max_histories_per_state": null
+      },
+      "unique_chords": 1,
+      "chord_change_rate": 0.0,
+      "structure": {
+        "key_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 8.0,
+            "label": "C"
+          }
+        ],
+        "chord_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 8.0,
+            "label": "Cmaj"
+          }
+        ],
+        "role_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 2.0,
+            "label": "prep"
+          },
+          {
+            "start_time": 2.0,
+            "end_time": 3.0,
+            "label": "cad"
+          },
+          {
+            "start_time": 3.0,
+            "end_time": 7.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 7.0,
+            "end_time": 8.0,
+            "label": "prep"
+          }
+        ],
+        "groove_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 8.0,
+            "label": "straight_8ths"
+          }
+        ],
+        "boundaries": [
+          0.0,
+          2.0,
+          4.0
+        ],
+        "tension_curve": [
+          [
+            0.0,
+            0.15
+          ],
+          [
+            1.0,
+            0.132
+          ],
+          [
+            2.0,
+            0.45
+          ],
+          [
+            3.0,
+            0.0
+          ],
+          [
+            4.0,
+            0.049999999999999996
+          ],
+          [
+            5.0,
+            0.0
+          ],
+          [
+            6.0,
+            0.0
+          ],
+          [
+            7.0,
+            0.132
+          ]
+        ],
+        "target_tension_curve": [
+          [
+            0.0,
+            0.2
+          ],
+          [
+            1.0,
+            0.3625
+          ],
+          [
+            2.0,
+            0.5249999999999999
+          ],
+          [
+            3.0,
+            0.6875
+          ],
+          [
+            4.0,
+            0.85
+          ],
+          [
+            5.0,
+            0.7
+          ],
+          [
+            6.0,
+            0.55
+          ],
+          [
+            7.0,
+            0.4
+          ]
+        ],
+        "tension_deviation": {
+          "mean_absolute_error": 0.42012499999999997,
+          "max_absolute_error": 0.7999999999999999,
+          "section_errors": {
+            "method_a_single_pass": 0.42012499999999997
+          },
+          "target_peak_time": 4.0,
+          "realized_peak_time": 2.0,
+          "peak_timing_offset": -2.0,
+          "shape_correlation": -0.35699473925022585
+        }
+      },
+      "decoded_score_valid": true,
+      "prior": "ngram"
+    },
+    {
+      "seed": 44,
+      "beats": 8,
+      "planning_seconds": 27.132085400167853,
+      "graph_states": 311,
+      "sb": {
+        "iterations_run": 12,
+        "converged": true,
+        "final_max_delta": 4.524093724089795e-07,
+        "layer_sizes": [
+          8,
+          42,
+          52,
+          27,
+          45,
+          26,
+          39,
+          64,
+          8
+        ],
+        "pruned_nodes": 0,
+        "effective_entropy": 1.8773017499283702,
+        "memory_order": 1,
+        "max_histories_per_state": null
+      },
+      "unique_chords": 1,
+      "chord_change_rate": 0.0,
+      "structure": {
+        "key_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 8.0,
+            "label": "C"
+          }
+        ],
+        "chord_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 8.0,
+            "label": "Cmaj"
+          }
+        ],
+        "role_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 1.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 1.0,
+            "end_time": 2.0,
+            "label": "prep"
+          },
+          {
+            "start_time": 2.0,
+            "end_time": 3.0,
+            "label": "cad"
+          },
+          {
+            "start_time": 3.0,
+            "end_time": 4.0,
+            "label": "prep"
+          },
+          {
+            "start_time": 4.0,
+            "end_time": 5.0,
+            "label": "cad"
+          },
+          {
+            "start_time": 5.0,
+            "end_time": 7.0,
+            "label": "hold"
+          },
+          {
+            "start_time": 7.0,
+            "end_time": 8.0,
+            "label": "prep"
+          }
+        ],
+        "groove_timeline": [
+          {
+            "start_time": 0.0,
+            "end_time": 8.0,
+            "label": "straight_8ths"
+          }
+        ],
+        "boundaries": [
+          0.0,
+          2.0,
+          4.0
+        ],
+        "tension_curve": [
+          [
+            0.0,
+            0.15
+          ],
+          [
+            1.0,
+            0.132
+          ],
+          [
+            2.0,
+            0.45
+          ],
+          [
+            3.0,
+            0.132
+          ],
+          [
+            4.0,
+            0.5
+          ],
+          [
+            5.0,
+            0.0
+          ],
+          [
+            6.0,
+            0.0
+          ],
+          [
+            7.0,
+            0.132
+          ]
+        ],
+        "target_tension_curve": [
+          [
+            0.0,
+            0.2
+          ],
+          [
+            1.0,
+            0.3625
+          ],
+          [
+            2.0,
+            0.5249999999999999
+          ],
+          [
+            3.0,
+            0.6875
+          ],
+          [
+            4.0,
+            0.85
+          ],
+          [
+            5.0,
+            0.7
+          ],
+          [
+            6.0,
+            0.55
+          ],
+          [
+            7.0,
+            0.4
+          ]
+        ],
+        "tension_deviation": {
+          "mean_absolute_error": 0.347375,
+          "max_absolute_error": 0.7,
+          "section_errors": {
+            "method_a_single_pass": 0.347375
+          },
+          "target_peak_time": 4.0,
+          "realized_peak_time": 4.0,
+          "peak_timing_offset": 0.0,
+          "shape_correlation": 0.30033344445301685
+        }
+      },
+      "decoded_score_valid": true,
+      "prior": "neural"
+    }
+  ]
+}
