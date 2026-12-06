@@ -93,7 +93,7 @@ The complete experimental results are available in `docs/req07-evaluation/compar
 
 ## Verification
 
-- 468 automated tests passed.
+- 472 automated tests passed.
 - 95 subtests passed.
 - 16 dedicated neural acceptance and optimization tests passed.
 - 17 architecture and NGramPrior tests passed, including 14 newly added test cases.
@@ -155,7 +155,7 @@ The clean-environment generation reproduced the original graph size, solver iter
 The following command uses the included trained model without requiring retraining.
 
 ```powershell
-python -m aimusic.app.cli generate --seed 42 --beats 8 --edo 12 --meter "4/4" --groove-family straight --prior-bundle --prior-bundle "artifacts/neural-v2" --prior-device cpu --lambda-data 1.0 --lambda-gttm 1.0 --out "outputs/neural-v2-test"
+python -m aimusic.app.cli generate --seed 42 --beats 8 --edo 12 --meter "4/4" --groove-family straight --prior-bundle "artifacts/neural-v2" --prior-device cpu --lambda-data 1.0 --lambda-gttm 1.0 --out "outputs/neural-v2-test"
 ```
 
 ### Retraining from scratch
