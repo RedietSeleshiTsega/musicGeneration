@@ -34,7 +34,9 @@ Early stopping terminated training at epoch 13 and restored the best validation 
 
 Dataset splitting is performed at the composition level before transition extraction. Parameter updates use only training data, validation loss determines checkpoint selection, and test evaluation occurs after the best checkpoint is restored. Future-hint inputs are disabled.
 
-A source-level audit found no direct train/test leakage in the training implementation. However, duplicate musical content under different filenames has not been independently investigated.
+A source-level audit found no direct train/test leakage in the training implementation. A SHA-256 duplicate audit covering all 909 MIDI files identified 909 unique file hashes, with no byte-identical duplicates within or across dataset splits.
+
+The audit results are available in `docs/req07-evaluation/duplicate_audit.json`. This verification does not exclude musically equivalent compositions stored with different encodings, arrangements or transpositions.
 
 ## Evaluation
 
