@@ -92,6 +92,43 @@ class TestArchitectureGuardrails(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, msg=proc.stderr + proc.stdout)
         self.assertIn("ok", proc.stdout)
 
+    def test_planning_does_not_import_neural_internals(self) -> None:
+        """REQ-07: planning and graph modules must remain model-agnostic."""
+        forbidden = (
+            "jax",
+            "flax",
+            "optax",
+            "aimusic.ml",
+        )
+
+        paths = set(_iter_py_files(AIMUSIC / "planning"))
+        paths.update(AIMUSIC.rglob("graph.py"))
+
+        violations = []
+
+        for path in sorted(paths):
+            tree = ast.parse(
+                path.read_text(encoding="utf-8"),
+                filename=str(path),
+            )
+
+            for name in _imported_modules(tree):
+                if any(
+                    name == prefix
+                    or name.startswith(prefix + ".")
+                    for prefix in forbidden
+                ):
+                    violations.append(
+                        f"{path.relative_to(REPO_ROOT)} imports {name}"
+                    )
+
+        self.assertEqual(
+            violations,
+            [],
+            msg="REQ-07 architecture violation:\n"
+            + "\n".join(violations),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
