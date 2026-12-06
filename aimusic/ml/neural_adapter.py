@@ -7,15 +7,11 @@ from pathlib import Path
 from typing import Sequence
 
 import jax
-import jax.numpy as jnp
 import numpy as np
 
 from flax import serialization
 
-from aimusic.core.config import (
-    PriorFactorization,
-    StyleConfig,
-)
+from aimusic.core.config import PriorFactorization
 from aimusic.core.vocab import build_default_vocabularies
 
 from aimusic.ml.dataset import (
