@@ -1,0 +1,276 @@
+{
+  "seed": 42,
+  "epochs": 13,
+  "max_epochs": 30,
+  "patience": 4,
+  "min_delta": 0.001,
+  "stopped_early": true,
+  "training_transitions": 228309,
+  "validation_transitions": 29492,
+  "batch_size": 128,
+  "learning_rate": 0.001,
+  "best_epoch": 9,
+  "best_validation_nll": 6.897245426183153,
+  "history": [
+    {
+      "epoch": 1,
+      "train_nll": 7.176882113296947,
+      "validation_nll": 6.981067321039549
+    },
+    {
+      "epoch": 2,
+      "train_nll": 6.889280901619404,
+      "validation_nll": 6.934824614613444
+    },
+    {
+      "epoch": 3,
+      "train_nll": 6.856015758331781,
+      "validation_nll": 6.926022931029996
+    },
+    {
+      "epoch": 4,
+      "train_nll": 6.835662692692453,
+      "validation_nll": 6.920926316531756
+    },
+    {
+      "epoch": 5,
+      "train_nll": 6.822907057356468,
+      "validation_nll": 6.929707731722686
+    },
+    {
+      "epoch": 6,
+      "train_nll": 6.811839926553971,
+      "validation_nll": 6.904798719431221
+    },
+    {
+      "epoch": 7,
+      "train_nll": 6.804199018887292,
+      "validation_nll": 6.917254793163751
+    },
+    {
+      "epoch": 8,
+      "train_nll": 6.7977909861441,
+      "validation_nll": 6.910428879915188
+    },
+    {
+      "epoch": 9,
+      "train_nll": 6.792619078905648,
+      "validation_nll": 6.897245426183153
+    },
+    {
+      "epoch": 10,
+      "train_nll": 6.786810560397577,
+      "validation_nll": 6.917741857518598
+    },
+    {
+      "epoch": 11,
+      "train_nll": 6.783116914928686,
+      "validation_nll": 6.906290247242114
+    },
+    {
+      "epoch": 12,
+      "train_nll": 6.780337588978568,
+      "validation_nll": 6.918691859160578
+    },
+    {
+      "epoch": 13,
+      "train_nll": 6.776114686371513,
+      "validation_nll": 6.910348208096431
+    }
+  ],
+  "test": {
+    "nll": 6.8294907094557775,
+    "perplexity": 924.7197415128378,
+    "transition_count": 28111,
+    "stream_nll": {
+      "beat_position": 0.0860771170150173,
+      "boundary": 0.22408819244354555,
+      "chord": 2.366030961742634,
+      "groove": 2.3527200683993253e-08,
+      "head": 1.3396205838150406,
+      "key": 1.676866308113863,
+      "meter": 2.5121690131935118e-08,
+      "role": 1.1368074967509965
+    }
+  },
+  "failed_files": {
+    "train": [
+      {
+        "file": "062.mid",
+        "error": "No usable transitions."
+      },
+      {
+        "file": "231.mid",
+        "error": "No usable transitions."
+      },
+      {
+        "file": "173.mid",
+        "error": "No usable transitions."
+      },
+      {
+        "file": "176.mid",
+        "error": "No usable transitions."
+      },
+      {
+        "file": "280.mid",
+        "error": "No usable transitions."
+      },
+      {
+        "file": "152.mid",
+        "error": "No usable transitions."
+      },
+      {
+        "file": "369.mid",
+        "error": "No usable transitions."
+      },
+      {
+        "file": "102.mid",
+        "error": "No usable transitions."
+      },
+      {
+        "file": "254.mid",
+        "error": "No usable transitions."
+      },
+      {
+        "file": "107.mid",
+        "error": "No usable transitions."
+      },
+      {
+        "file": "770.mid",
+        "error": "No usable transitions."
+      }
+    ],
+    "validation": [
+      {
+        "file": "215.mid",
+        "error": "No usable transitions."
+      }
+    ],
+    "test": [
+      {
+        "file": "203.mid",
+        "error": "No usable transitions."
+      },
+      {
+        "file": "328.mid",
+        "error": "No usable transitions."
+      },
+      {
+        "file": "307.mid",
+        "error": "No usable transitions."
+      },
+      {
+        "file": "592.mid",
+        "error": "No usable transitions."
+      }
+    ]
+  },
+  "original_test": {
+    "nll": 6.8294907094557775,
+    "perplexity": 924.7197415128378,
+    "transition_count": 28111,
+    "stream_nll": {
+      "beat_position": 0.0860771170150173,
+      "boundary": 0.22408819244354555,
+      "chord": 2.366030961742634,
+      "groove": 2.3527200683993253e-08,
+      "head": 1.3396205838150406,
+      "key": 1.676866308113863,
+      "meter": 2.5121690131935118e-08,
+      "role": 1.1368074967509965
+    }
+  },
+  "original_test_piece_ids": [
+    "539.mid",
+    "129.mid",
+    "362.mid",
+    "730.mid",
+    "144.mid",
+    "889.mid",
+    "289.mid",
+    "357.mid",
+    "313.mid",
+    "382.mid",
+    "653.mid",
+    "078.mid",
+    "464.mid",
+    "773.mid",
+    "712.mid",
+    "203.mid",
+    "894.mid",
+    "133.mid",
+    "656.mid",
+    "424.mid",
+    "012.mid",
+    "703.mid",
+    "751.mid",
+    "072.mid",
+    "825.mid",
+    "559.mid",
+    "002.mid",
+    "047.mid",
+    "709.mid",
+    "594.mid",
+    "191.mid",
+    "087.mid",
+    "353.mid",
+    "335.mid",
+    "562.mid",
+    "549.mid",
+    "808.mid",
+    "610.mid",
+    "717.mid",
+    "852.mid",
+    "692.mid",
+    "328.mid",
+    "240.mid",
+    "622.mid",
+    "878.mid",
+    "755.mid",
+    "359.mid",
+    "065.mid",
+    "601.mid",
+    "307.mid",
+    "017.mid",
+    "487.mid",
+    "563.mid",
+    "696.mid",
+    "158.mid",
+    "788.mid",
+    "325.mid",
+    "507.mid",
+    "592.mid",
+    "339.mid",
+    "845.mid",
+    "697.mid",
+    "221.mid",
+    "038.mid",
+    "324.mid",
+    "354.mid",
+    "614.mid",
+    "378.mid",
+    "208.mid",
+    "055.mid",
+    "581.mid",
+    "115.mid",
+    "771.mid",
+    "731.mid",
+    "046.mid",
+    "620.mid",
+    "417.mid",
+    "600.mid",
+    "311.mid",
+    "759.mid",
+    "342.mid",
+    "127.mid",
+    "842.mid",
+    "492.mid",
+    "550.mid",
+    "590.mid",
+    "162.mid",
+    "792.mid",
+    "615.mid",
+    "682.mid",
+    "725.mid"
+  ]
+}

@@ -208,4 +208,31 @@ Reproduction requires the same corpus contents, annotation implementation and co
 
 The extracted expanded split preserves the training, validation and test assignments but does not separately identify the original ten held-out compositions. Reproducing the original-subset evaluation requires the original V1 dataset split.
 
-The regeneration procedure is provided for reproducibility and has not been independently rerun from a clean environment.
+### Clean-environment training reproduction
+
+The full training procedure was successfully reproduced in a fresh repository checkout using a newly created Python virtual environment, JAX 0.12.1 and CPU execution.
+
+The reproduced model matched the original V2 model in training history, validation results, held-out test metrics and excluded compositions.
+
+Both trained weight files produced the identical SHA-256 hash:
+
+`1a17d9117d3e875a12ea0b3f25e3560f7d47ba482e7cc0882674b572dfde4c91`
+
+This confirms byte-for-byte reproducibility of the trained weights under the tested environment.
+
+The reproduced training achieved:
+
+- Best epoch: 9
+- Early stopping epoch: 13
+- Best validation NLL: 6.897245426183153
+- Test NLL: 6.8294907094557775
+- Test perplexity: 924.7197415128378
+- Held-out transitions: 28,111
+
+The reproduced checkpoint also passed artifact compatibility and integrity validation.
+
+The reproduction used the complete expanded dataset split rather than the original V1 split. Consequently, the original ten-song subset evaluation was not separately reproduced.
+
+The reproduction evidence is available in `docs/req07-evaluation/training_metrics_reproduced.json`.
+
+These results establish reproducibility under the tested Windows CPU configuration, but do not guarantee identical results across different hardware platforms or dependency versions.
