@@ -49,6 +49,27 @@ class NGramPrior:
         self.log_tables = tables
         return self
 
+    def score_arrays(self, arrays):
+        """Evaluate packed arrays without repeatedly extracting Python tokens."""
+        if self.log_tables is None:
+            raise RuntimeError("NGramPrior must be fitted before scoring")
+        scores = None
+        for stream in STRUCTURAL_STREAM_NAMES:
+            x = np.asarray(arrays[f"prev_{stream}"])
+            y = np.asarray(arrays[f"next_{stream}"])
+            size = self.sizes[stream]
+            if (x.ndim != 1 or x.shape != y.shape or x.dtype.kind not in "iu"
+                    or y.dtype.kind not in "iu" or np.any(x < 0) or np.any(x >= size)
+                    or np.any(y < 0) or np.any(y >= size)):
+                raise ValueError(f"Invalid evaluation tokens: {stream}")
+            values = self.log_tables[stream][x, y]
+            if scores is None:
+                scores = np.zeros(len(x), dtype=np.float64)
+            if scores.shape != values.shape:
+                raise ValueError("Inconsistent stream lengths")
+            scores += values
+        return scores
+
     def score_transition_batch(self, queries):
         if self.log_tables is None:
             raise RuntimeError("NGramPrior must be fitted before scoring")

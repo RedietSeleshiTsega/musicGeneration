@@ -37,11 +37,11 @@ def score_neural(model, queries):
     return scores
 
 
-def graph_run(prior, vocab, seed, beats):
+def graph_run(prior, vocab, seed, beats, lambda_data=1.0, lambda_gttm=1.0):
     config = MethodARunConfig(
         total_beats=beats, seed=seed, edo=12,
         style_config=StyleConfig(allowed_meters=("4/4",), groove_families=("straight",)),
-        prior_weights=PriorWeights(lambda_data=1.0),
+        prior_weights=PriorWeights(lambda_data=lambda_data, lambda_gttm=lambda_gttm),
     )
     start = time.perf_counter()
     result, next_key = run_method_a(config, key=RNGKey(seed=seed), prior=prior, vocabularies=vocab)
@@ -55,6 +55,7 @@ def graph_run(prior, vocab, seed, beats):
     chords = [s.chord_id for s in result.path[:-1]]
     return {"seed": seed, "beats": beats, "planning_seconds": elapsed,
             "graph_states": sum(sb["layer_sizes"]), "sb": sb,
+            "lambda_data": lambda_data, "lambda_gttm": lambda_gttm,
             "unique_chords": len(set(chords)),
             "chord_change_rate": sum(a != b for a, b in zip(chords, chords[1:])) / max(1, len(chords)-1),
             "structure": structural, "decoded_score_valid": isinstance(score.to_dict(), dict)}
@@ -67,6 +68,9 @@ def main():
     parser.add_argument("--output", required=True)
     parser.add_argument("--beats", type=int, default=8)
     parser.add_argument("--seeds", type=int, nargs="+", default=[42, 43, 44])
+    parser.add_argument("--tune-ngram", action="store_true")
+    parser.add_argument("--lambda-data", type=float, default=1.0)
+    parser.add_argument("--lambda-gttm", type=float, default=1.0)
     args = parser.parse_args()
     root = Path(args.bundle_dir)
     prior = load_trained_neural_prior(str(root), expected_edo=12)
@@ -78,7 +82,7 @@ def main():
     if len(all_names) != len(set(all_names)):
         raise ValueError("Duplicate compositions in recorded split")
     loaded = {}
-    for name in ("train", "test"):
+    for name in (("train", "validation", "test") if args.tune_ngram else ("train", "test")):
         files = [Path(args.midi_dir) / n for n in splits[name]]
         loaded[name], failures = load_split(files, vocab)
         if {x["file"] for x in failures} != {x["file"] for x in recorded["failed_files"][name]}:
@@ -88,6 +92,18 @@ def main():
         raise ValueError("Held-out transition count changed")
     arrays = prepare_arrays(loaded["train"], model.vocab_sizes)
     ngram = NGramPrior(vocab).fit(arrays)
+    tuning = []
+    if args.tune_ngram:
+        validation = prepare_arrays(loaded["validation"], model.vocab_sizes)
+        for alpha in (0.01, 0.1, 0.5, 1.0):
+            for strength in (1, 5, 10, 20, 50, 100):
+                candidate = NGramPrior(vocab, alpha=alpha, strength=strength).fit(arrays)
+                result = metrics(candidate.score_arrays(validation))
+                tuning.append({"alpha": alpha, "strength": strength, **result})
+        tuning.sort(key=lambda row: (row["nll"], row["alpha"], row["strength"]))
+        best = tuning[0]
+        ngram = NGramPrior(vocab, alpha=best["alpha"], strength=best["strength"]).fit(arrays)
+        print("Best validation NGram:", best, flush=True)
     neural_metrics = metrics(score_neural(model, test))
     if not math.isclose(neural_metrics["nll"], recorded["test"]["nll"], abs_tol=1e-5):
         raise ValueError("Restored model NLL does not match training report")
@@ -99,7 +115,7 @@ def main():
                           "ngram": metrics(ngram.score_transition_batch(test)),
                           "uniform_surrogate": {"nll": uniform, "perplexity": math.exp(uniform)},
                           "null_prior": {"nll": None, "perplexity": None, "neutral_score": 0.0}},
-              "graph_runs": []}
+              "ngram_validation_trials": tuning, "graph_runs": []}
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     def save():
@@ -108,7 +124,7 @@ def main():
     print(json.dumps(report["offline"], indent=2))
     for seed in args.seeds:
         for name, current in (("null", NullPrior()), ("ngram", ngram), ("neural", prior)):
-            row = graph_run(current, vocab, seed, args.beats)
+            row = graph_run(current, vocab, seed, args.beats, args.lambda_data, args.lambda_gttm)
             row["prior"] = name
             report["graph_runs"].append(row)
             save()
