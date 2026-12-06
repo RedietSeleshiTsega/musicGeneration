@@ -127,7 +127,18 @@ The trained model bundle contains:
 - training_metrics.json
 - dataset_split.json
 
-The original trained artifact is approximately 280 KiB uncompressed and has been packaged locally. The checkpoint is not currently included in the repository and is pending delivery through an appropriate artifact distribution mechanism.
+The trained artifact is approximately 280 KiB uncompressed and is included under `artifacts/neural-v2/`. Artifact validation, public adapter loading and end-to-end music generation have been verified using this repository-contained checkpoint. The model can be loaded without retraining.
+
+### Run generation using the included checkpoint
+
+The following command uses the included trained model
+without requiring retraining.
+
+```powershell
+python -m aimusic.app.cli generate --seed 42 --beats 8 --edo 12 --meter "4/4" --groove-family straight --prior-bundle "artifacts/neural-v2" --prior-device cpu --lambda-data 1.0 --lambda-gttm 1.0 --out "outputs/neural-v2-test"
+```
+
+### Retraining from scratch
 
 To reproduce the expanded training configuration, first extract the recorded dataset split from the evaluation report:
 
@@ -170,6 +181,8 @@ Reproduce the extended graph-level evaluation:
 ```powershell
 python -m aimusic.ml.neural_compare --bundle-dir "..\neural_artifacts\neural-v2-reproduced" --midi-dir "..\POP909-CL-Dataset\POP909_chord_annotated" --output "..\neural_artifacts\comparison_v2_extended_reproduced.json" --tune-ngram --beats 16 --seeds 301 302 303 304 305 306 307 308 309 310 --lambda-data 1.0 --lambda-gttm 1.0
 ```
+
+
 
 Reproduction requires the same corpus contents, annotation implementation and compatible dependency versions. Identical checkpoint hashes across different environments are not guaranteed.
 

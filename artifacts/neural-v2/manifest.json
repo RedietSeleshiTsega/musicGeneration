@@ -1,0 +1,33 @@
+{
+  "artifact_hashes": {
+    "dataset_split.json": "2984b4985d13a12e5ab2a571038bca70c05da24a7e743bf895508b210477ed90",
+    "model_config.json": "4a8da13dd573355d1a28e7cdf5758e814c716977b898cf661a6f379ccc718851",
+    "training_metrics.json": "9b92ae7c81c1faafb4f5739f129e9ed4b1c2ff9fbad81007aabd5b3fce5cd9c6",
+    "vocabularies.json": "9e3729d185fbea0a17325d4a92db49f9f0f56885a767c7d39427c10dc1233dd2",
+    "weights.msgpack": "1a17d9117d3e875a12ea0b3f25e3560f7d47ba482e7cc0882674b572dfde4c91"
+  },
+  "checkpoint_path": "weights.msgpack",
+  "context_length": 1,
+  "expected_edo": 12,
+  "factorization_mode": "factorized",
+  "future_hint_length": 0,
+  "manifest_version": 2,
+  "metadata": [],
+  "model_family": "flax_factorized_mlp",
+  "model_version": "1.0.0",
+  "supported_dtypes": [
+    "float32"
+  ],
+  "supports_batch_scoring": true,
+  "token_streams": [
+    "meter",
+    "beat_position",
+    "boundary",
+    "key",
+    "chord",
+    "role",
+    "head",
+    "groove"
+  ],
+  "tokenizer_path": "vocabularies.json"
+}

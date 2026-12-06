@@ -1,0 +1,21 @@
+{
+  "model_family": "flax_factorized_mlp",
+  "model_version": "1.0.0",
+  "embedding_dim": 32,
+  "hidden_dim": 128,
+  "vocab_sizes": {
+    "meter": 3,
+    "beat_position": 7,
+    "boundary": 4,
+    "key": 12,
+    "chord": 48,
+    "role": 4,
+    "head": 8,
+    "groove": 4
+  },
+  "edo": 12,
+  "context_length": 1,
+  "factorization_mode": "factorized",
+  "dtype": "float32",
+  "future_hint_length": 0
+}
