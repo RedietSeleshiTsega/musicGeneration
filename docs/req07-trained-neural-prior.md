@@ -129,13 +129,31 @@ The trained model bundle contains:
 
 The trained artifact is approximately 280 KiB uncompressed and is included under `artifacts/neural-v2/`. Artifact validation, public adapter loading and end-to-end music generation have been verified using this repository-contained checkpoint. The model can be loaded without retraining.
 
-### Run generation using the included checkpoint
+### Windows CPU installation
 
-The following command uses the included trained model
-without requiring retraining.
+The existing ML optional dependency group requests CUDA
+dependencies, which prevented installation on native Windows.
+
+For CPU execution, install the base package and compatible
+ML dependencies separately:
 
 ```powershell
-python -m aimusic.app.cli generate --seed 42 --beats 8 --edo 12 --meter "4/4" --groove-family straight --prior-bundle "artifacts/neural-v2" --prior-device cpu --lambda-data 1.0 --lambda-gttm 1.0 --out "outputs/neural-v2-test"
+python -m pip install -e .
+python -m pip install "jax==0.12.1" "flax==0.12.12" "optax==0.2.9" "orbax-checkpoint==0.12.13" tqdm
+$env:JAX_PLATFORMS = "cpu"
+python -m pip check
+```
+
+Checkpoint loading and end-to-end generation were verified in a fresh repository checkout with a newly created Python virtual environment.
+
+The clean-environment generation reproduced the original graph size, solver iteration count, convergence delta and generated note count without retraining.
+
+### Run generation using the included checkpoint
+
+The following command uses the included trained model without requiring retraining.
+
+```powershell
+python -m aimusic.app.cli generate --seed 42 --beats 8 --edo 12 --meter "4/4" --groove-family straight --prior-bundle "artifacts neural-v2" --prior-device cpu --lambda-data 1.0 --lambda-gttm 1.0 --out "outputs/neural-v2-test"
 ```
 
 ### Retraining from scratch
